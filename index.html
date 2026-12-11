@@ -203,11 +203,43 @@ button{font:inherit;color:inherit}
 .skr{display:grid;grid-template-columns:minmax(0,1fr) 60px;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid #16293a;font-size:13px}
 .skr small{display:block;color:#93aebf}
 .skr .bar{margin:0}
-.toast{position:absolute;left:18px;right:18px;bottom:16px;background:var(--boia);color:var(--onboia);border-radius:12px;padding:12px 16px;font-weight:700;font-size:15px;transform:translateY(16px);opacity:0;transition:.4s cubic-bezier(.2,.8,.2,1);z-index:6;pointer-events:none}
+.toast{position:absolute;z-index:9;left:18px;right:18px;bottom:16px;pointer-events:none;background:var(--boia);color:var(--onboia);border-radius:12px;padding:12px 16px;font-weight:700;font-size:15px;transform:translateY(16px);opacity:0;transition:.4s cubic-bezier(.2,.8,.2,1);z-index:6;pointer-events:none}
 .toast.info{background:#eaf4f8;color:#0b1f33}
 .toast.show{opacity:1;transform:none}
 .drawer{position:absolute;top:0;right:0;bottom:0;width:min(420px,100%);background:#0a1824;border-left:1px solid #1f3a4f;transform:translateX(102%);transition:transform .45s cubic-bezier(.2,.8,.2,1);z-index:5;display:flex;flex-direction:column}
 .drawer.open{transform:none}
+.app{position:relative}
+.ov{position:absolute;inset:0;z-index:8;background:rgba(3,10,16,.72);display:grid;place-items:center;padding:16px;opacity:0;pointer-events:none;transition:opacity .25s}
+.ov.open{opacity:1;pointer-events:auto}
+.md{width:min(520px,100%);max-height:100%;display:flex;flex-direction:column;background:#0c1d2c;border:1px solid #1f3a4f;border-radius:16px;padding:20px 22px;color:#eaf4f8;box-shadow:0 30px 70px -20px rgba(0,0,0,.8);transform:translateY(14px) scale(.98);transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+.ov.open .md{transform:none}
+.md .mh{display:flex;justify-content:space-between;align-items:start}
+.md .mh b{font-size:19px}.md .mh button{background:none;border:0;color:#93aebf;font-size:18px;cursor:pointer;padding:2px 4px}
+.md .sub{color:#93aebf;font-size:13px;margin:2px 0 14px}
+.md .srch{display:flex;align-items:center;gap:8px;border:1px solid #1f3a4f;border-radius:10px;padding:0 12px;background:#06121c}
+.md .srch:focus-within{border-color:var(--cloro);box-shadow:0 0 0 1px var(--cloro)}
+.md .srch input{flex:1;min-height:40px;background:none;border:0;outline:0;color:#eaf4f8;font:15px var(--txt)}
+.md .lst{margin-top:10px;border:1px solid #1f3a4f;border-radius:10px;overflow-y:auto;max-height:250px;overscroll-behavior:contain}
+.md .op{display:flex;align-items:center;gap:12px;width:100%;padding:9px 12px;background:none;border:0;border-bottom:1px solid #1f3a4f;color:#eaf4f8;text-align:left;cursor:pointer;font-weight:600;font-size:14px}
+.md .op:last-child{border-bottom:0}.md .op:hover{background:#10263a}.md .op[aria-checked=true]{background:#163a57}
+.md .op .av{width:34px;height:34px;font-size:12px}
+.md .op span{flex:1}
+.md .op small{font-size:10px;font-weight:700;letter-spacing:.08em;color:#93aebf;box-shadow:inset 0 0 0 1px #2c4a63;border-radius:5px;padding:2px 6px}
+.md .op i{width:20px;height:20px;border-radius:5px;box-shadow:inset 0 0 0 1.5px #2c4a63;display:grid;place-items:center;font-style:normal;font-size:13px;color:#06121c}
+.md .op[aria-checked=true] i{background:var(--cloro);box-shadow:none}
+.md .op[aria-checked=true] i::before{content:"✓"}
+.md .lab2{font-size:12px;font-weight:700;letter-spacing:.1em;color:#93aebf;margin:16px 0 8px}
+.md .modes{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.md .mode{text-align:left;border-radius:10px;border:1px solid #1f3a4f;background:none;color:#eaf4f8;padding:10px 12px;cursor:pointer}
+.md .mode b{display:block;font-size:14px}.md .mode span{font-size:12px;color:#93aebf}
+.md .mode[aria-pressed=true]{border-color:var(--cloro);box-shadow:inset 0 0 0 1px var(--cloro);background:#0f2a3d}
+.md .mf{display:flex;justify-content:flex-end;gap:10px;margin-top:16px}
+.md .mf button{min-height:40px;padding:0 16px;border-radius:8px;font-weight:700;font-size:14px;cursor:pointer;border:0}
+.md .mf .cn{background:none;color:#eaf4f8;box-shadow:inset 0 0 0 1px #2c4a63}
+.md .mf .gox{background:var(--cloro);color:#06121c}.md .mf .gox:disabled{background:#1f3a4f;color:#5f7a8c;cursor:not-allowed}
+.md .none{padding:16px;color:#93aebf;font-size:14px;text-align:center}
+.st .fz{font-size:12px;color:#93aebf}
+@media (max-width:600px){.md .modes{grid-template-columns:1fr}.md .lst{max-height:200px}}
 .dh{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;border-bottom:1px solid #1f3a4f}
 .dh button{background:none;border:0;color:#93aebf;font-size:18px;min-width:40px;min-height:40px;cursor:pointer}
 .db{padding:14px 16px;overflow-y:auto;display:grid;gap:12px;font-size:14px}
@@ -424,7 +456,7 @@ footer .logo{font-size:40px}
     <div class="head">
       <div>
         <h2>Teste agora, como se estivesse na borda.</h2>
-        <p class="lead" style="margin-top:16px">Este é o painel do professor com a aula aberta. Conclua uma etapa e veja o boletim da família mudar na hora.</p>
+        <p class="lead" style="margin-top:16px">Este é o painel do professor. Abra um treino, escolha quem está na piscina, conclua uma etapa e veja o boletim da família mudar na hora.</p>
       </div>
       <button class="reset" id="reset" type="button">Recomeçar a simulação</button>
     </div>
@@ -441,14 +473,25 @@ footer .logo{font-size:40px}
           </nav>
           <div class="main">
             <div class="crumb">Academia › <b>Painel Gerencial</b><span class="unit">Unidade Escola Exemplo</span></div>
-            <div class="tools"><button class="ab" type="button" data-fake="Abrir treino: o professor escolhe a piscina e a turma, e os alunos aparecem aqui.">+ Abrir treino</button><button class="ab g" type="button" data-fake="Sincronizar EVO: puxa alunos e turmas do sistema da academia.">↻ Sincronizar EVO</button></div>
+            <div class="tools"><button class="ab" type="button" id="openT">+ Abrir treino</button><button class="ab g" type="button" data-fake="Sincronizar EVO: puxa alunos e turmas do sistema da academia.">↻ Sincronizar EVO</button></div>
             <div class="inclass"><h4>Alunos em aula</h4><span class="cnt" id="cnt">4</span><small id="upd">Atualizado às 17:02</small></div>
             <div class="grid" id="grid"></div>
-            <div class="toast" id="toast"></div>
             <aside class="drawer" id="drawer" aria-hidden="true">
               <div class="dh"><b>Avaliar etapas</b><button type="button" id="dclose" aria-label="Fechar">✕</button></div>
               <div class="db" id="dbody"></div>
             </aside>
+          </div>
+        </div>
+        <div class="toast" id="toast" role="status"></div>
+        <div class="ov" id="ov" aria-hidden="true">
+          <div class="md" role="dialog" aria-modal="true" aria-labelledby="mdT">
+            <div class="mh"><b id="mdT">Abrir treino</b><button type="button" data-x aria-label="Fechar">✕</button></div>
+            <p class="sub">Escolha os alunos que estão na piscina agora.</p>
+            <label class="srch"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#93aebf" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="q" type="search" placeholder="Buscar aluno" aria-label="Buscar aluno" autocomplete="off"></label>
+            <div class="lst" id="lst" role="listbox" aria-multiselectable="true"></div>
+            <div class="lab2">COMEÇAR COMO</div>
+            <div class="modes"><button type="button" class="mode" data-mode="novo" aria-pressed="true"><b>Novo treino</b><span>Começa um treino em branco para hoje.</span></button><button type="button" class="mode" data-mode="cont" aria-pressed="false"><b>Continuar o último</b><span>Retoma o último treino de cada aluno.</span></button></div>
+            <div class="mf"><button type="button" class="cn" data-x>Cancelar</button><button type="button" class="gox" id="gox" disabled>Abrir treino</button></div>
           </div>
         </div>
       </div>
@@ -878,7 +921,25 @@ const LEVELS = {
     { n: 'Convivência na turma', a: 'Social', d: ['Espera a vez na borda', 'Ajuda o colega com o material', 'Segue a regra combinada da aula'] }
   ] }
 };
+LEVELS.inic = { n: 'Iniciação', c: '#7fe4ee', fase: 'Fase Adaptação', obj: 'Perder o medo, respirar com controle e se deslocar na piscina com segurança.', sk: [
+  { n: 'Adaptação ao meio líquido', a: 'Afetivo', d: ['Entra na piscina sem apoio da escada', 'Mantém o rosto na água por 5 segundos', 'Desloca-se em pé pela piscina com tranquilidade'] },
+  { n: 'Respiração', a: 'Motor', d: ['Solta o ar pelo nariz dentro da água', 'Faz 10 bolhas seguidas na borda', 'Respira de lado batendo pernas'] },
+  { n: 'Flutuação', a: 'Motor', d: ['Flutua de costas com apoio', 'Flutua de frente com prancha', 'Flutua sozinho e volta a ficar em pé'] },
+  { n: 'Pernada de crawl', a: 'Cognitivo', d: ['Bate pernas segurando na borda', 'Bate pernas com prancha por 12 m', 'Bate pernas com prancha por 25 m'] }
+] };
 const AREAS = ['Cognitivo', 'Motor', 'Afetivo', 'Social'];
+const POOL = [
+  { n: 'Ana Beatriz', s: 'Rocha', l: 'expl', p: [3, 2, 1, 1, 2] },
+  { n: 'Bruno', s: 'Teixeira', l: 'inic', p: [2, 1, 0, 0], ad: 1 },
+  { n: 'Cecília', s: 'Prado', l: 'bebe', p: [2, 1, 1, 2] },
+  { n: 'Fernanda', s: 'Alves', l: 'inic', p: [3, 2, 1, 1], ad: 1 },
+  { n: 'Gabriel', s: 'Nunes', l: 'expl', p: [1, 1, 0, 0, 1] },
+  { n: 'Isabela', s: 'Castro', l: 'expl', p: [2, 2, 2, 1, 3] },
+  { n: 'Lucas', s: 'Ribeiro', l: 'bebe', p: [0, 0, 1, 1] },
+  { n: 'Marcelo', s: 'Dias', l: 'inic', p: [1, 0, 0, 0], ad: 1 },
+  { n: 'Pedro', s: 'Henrique Lopes', l: 'expl', p: [3, 3, 2, 2, 3] },
+  { n: 'Sofia', s: 'Mendes', l: 'bebe', p: [3, 2, 2, 3] }
+];
 const KIDS0 = [
   { n: 'Helena', s: 'Duarte', l: 'expl', p: [2, 1, 1, 0, 2] },
   { n: 'Theo', s: 'Martins', l: 'bebe', p: [1, 0, 2, 1] },
@@ -892,13 +953,13 @@ const pct = k => Math.round(k.p.reduce((a, b) => a + b, 0) / (k.p.length * 3) * 
 const won = k => k.p.filter(x => x >= 3).length;
 const nextOf = k => { const i = k.p.findIndex(x => x < 3); return i; };
 const bar = d => [0, 1, 2].map(x => `<i class="${x < d ? 'd' : x === d ? 'c' : ''}"></i>`).join('');
-const init = () => { kids = KIDS0.map(k => ({ ...k, p: [...k.p], won: [] })); sel = 0; lastWin = null; openSet.clear(); closeDrawer(); render(); };
+const init = () => { kids = KIDS0.map(k => ({ ...k, p: [...k.p], won: [] })); sel = 0; $('#cnt').textContent = kids.length; if (typeof closeT === 'function') closeT(); lastWin = null; openSet.clear(); closeDrawer(); render(); };
 const card = (k, i) => {
   const L = lv(k), j = nextOf(k), s = L.sk[j];
   const nx = j < 0 ? `<div class="nx"><small>NÍVEL CONCLUÍDO</small><h5>Pronta para o próximo nível</h5></div>` :
     `<div class="nx"><small>PRÓXIMA · ETAPA ${roman[k.p[j]]} DE III</small><h5>${s.n}</h5><div class="bar">${bar(k.p[j])}</div><div class="ln"><p>${s.d[k.p[j]]}</p><button class="go" type="button" data-k="${i}" data-j="${j}">✓ Concluir etapa ${roman[k.p[j]]}</button></div></div>`;
   const list = L.sk.map((s, x) => `<div class="skr"><span>${s.n}<small>${k.p[x] >= 3 ? 'Conquistada' : 'Etapa ' + roman[k.p[x]] + ' · ' + s.d[k.p[x]]}</small></span><div class="bar">${bar(k.p[x])}</div></div>`).join('');
-  return `<article class="st${openSet.has(i) ? ' open' : ''}"><div class="top"><div class="av">${k.n[0]}${k.s[0]}</div><div class="who"><button class="nm" type="button" data-open="${i}">${k.n} ${k.s}</button><div class="pills"><span class="pill k">INFANTIL</span><span class="pill" style="background:${L.c};color:#06121c">${L.n.toUpperCase()}</span></div></div><div class="ring" style="--v:${pct(k)}"><span>${pct(k)}%</span></div></div>${nx}<div class="ft"><button class="vh" type="button" data-vh="${i}">Ver habilidades ${openSet.has(i) ? '▴' : '▾'}</button><span><b>${won(k)} de ${L.sk.length}</b> conquistadas</span></div><div class="sks">${list}</div></article>`;
+  return `<article class="st${openSet.has(i) ? ' open' : ''}"><div class="top"><div class="av">${k.n[0]}${k.s[0]}</div><div class="who"><button class="nm" type="button" data-open="${i}">${k.n} ${k.s}</button><div class="pills"><span class="pill k">${k.ad ? 'ADULTO' : 'INFANTIL'}</span><span class="pill" style="background:${L.c};color:#06121c">${L.n.toUpperCase()}</span><span class="fz">${L.fase}</span></div></div><div class="ring" style="--v:${pct(k)}"><span>${pct(k)}%</span></div></div>${nx}<div class="ft"><button class="vh" type="button" data-vh="${i}">Ver habilidades ${openSet.has(i) ? '▴' : '▾'}</button><span><b>${won(k)} de ${L.sk.length}</b> conquistadas</span></div><div class="sks">${list}</div></article>`;
 };
 const drawerHTML = k => {
   const L = lv(k), tot = k.p.length * 3, done = k.p.reduce((a, b) => a + b, 0);
@@ -918,6 +979,7 @@ const render = () => {
   renderPhone();
 };
 /* ---------- celular da família: perfil completo com rolagem só dentro do celular ---------- */
+const NOTE0 = 'Primeiro treino registrado nesta turma. As próximas conquistas aparecem aqui.';
 const NOTES = [
   'Helena já entra na água sozinha e está soltando o espaguete. Esta semana o foco foi o rosto na água por mais tempo.',
   'Theo ficou tranquilo no colo da mãe a aula inteira e já reage ao comando de imersão. Ótima evolução!',
@@ -939,7 +1001,7 @@ const renderPhone = () => {
   $('#kids').innerHTML = kids.map((c, i) => `<button type="button" role="tab" aria-selected="${i === sel}" data-kid="${i}"><i>${c.n[0]}${c.s[0]}</i>${c.n}</button>`).join('');
   $('#bName').textContent = k.n;
   $('#bLvl').textContent = `${L.n} · ${L.fase.toLowerCase()}`;
-  const hist = history(k, sel), prev = PREV[k.l];
+  const hist = history(k, sel), prev = PREV[k.l] || [];
   $('#bolB').innerHTML =
     (lastWin && lastWin.k === sel ? `<div class="new pop">Nova conquista: ${lastWin.t}</div>` : '') +
     `<div><div class="lab">CONQUISTAS NESTE NÍVEL</div><div class="num">${done} <small>de ${k.p.length * 3} indicadores</small></div></div>` +
@@ -947,7 +1009,7 @@ const renderPhone = () => {
     `<div><div class="lab">HABILIDADES DO NÍVEL</div><div class="sk2">${L.sk.map((s, x) => `<div class="${k.p[x] >= 3 ? 'ok2' : ''}"><b>${s.n}</b><em>${k.p[x] >= 3 ? 'Conquistada' : 'Em desenvolvimento · etapa ' + roman[k.p[x]] + ' de III'}</em><span class="dots">${[0, 1, 2].map(e => `<i class="${e < k.p[x] ? 'd' : ''}"></i>`).join('')}</span></div>`).join('')}</div></div>` +
     `<div><div class="lab">JÁ CONCLUÍDO</div>${hist.length ? `<ul class="tl">${hist.map(o => `<li class="${o.w ? 'w' : ''}"><small>${o.when} · ${o.s}${o.w ? ' · habilidade conquistada' : ''}</small>${o.t}</li>`).join('')}</ul>` : '<p class="next">As primeiras conquistas aparecem aqui.</p>'}</div>` +
     `<div><div class="lab">NÍVEIS ANTERIORES</div><div class="lv">${prev.length ? prev.map(p => `<div style="background:${p[1]}">${p[0]}<small>${p[2]}</small></div>`).join('') : '<div style="background:#e1ecf1">Primeiro nível na escola<small>começou em out/2026</small></div>'}</div></div>` +
-    `<div><div class="lab">RECADO DO PROFESSOR</div><div class="note">${NOTES[KIDS0.findIndex(x => x.n === k.n)]}<small>Prof. Ana · turma das 17h</small></div></div>` +
+    `<div><div class="lab">RECADO DO PROFESSOR</div><div class="note">${NOTES[KIDS0.findIndex(x => x.n === k.n)] || NOTE0}<small>Prof. Ana · turma das 17h</small></div></div>` +
     `<div class="foot">avaliado com nado</div>`;
   moreHint();
 };
@@ -973,6 +1035,33 @@ $('#grid').addEventListener('click', e => {
   render(); bolEl.scrollTo({ top: 0, behavior: 'smooth' }); say(`Enviado à família de ${k.n}: ${t}`);
 });
 $('.tools').addEventListener('click', e => { const b = e.target.closest('[data-fake]'); if (b) say(b.dataset.fake, true); });
+/* Abrir treino: igual ao app — buscar, marcar alunos, escolher como começar */
+const ov = $('#ov'), lst = $('#lst'), q = $('#q'), gox = $('#gox');
+let pick = new Set(), mode = 'novo';
+const inClass = c => kids.some(k => k.n === c.n && k.s === c.s);
+const fold = t => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+const drawList = () => {
+  const f = fold(q.value.trim());
+  const rows = POOL.map((c, i) => ({ c, i })).filter(o => !inClass(o.c) && fold(o.c.n + ' ' + o.c.s).includes(f));
+  lst.innerHTML = rows.length ? rows.map(({ c, i }) => `<button type="button" class="op" role="option" aria-checked="${pick.has(i)}" data-i="${i}"><div class="av">${c.n[0]}${c.s[0]}</div><span>${c.n} ${c.s}</span><small>${c.ad ? 'ADULTO' : 'INFANTIL'}</small><i></i></button>`).join('') : '<div class="none">Nenhum aluno encontrado.</div>';
+  gox.disabled = !pick.size; gox.textContent = pick.size ? `Abrir treino (${pick.size})` : 'Abrir treino';
+};
+const openT = () => { pick.clear(); q.value = ''; mode = 'novo'; ov.querySelectorAll('.mode').forEach(b => b.setAttribute('aria-pressed', b.dataset.mode === mode)); drawList(); ov.classList.add('open'); ov.setAttribute('aria-hidden', 'false'); setTimeout(() => q.focus({ preventScroll: true }), 60); };
+const closeT = () => { ov.classList.remove('open'); ov.setAttribute('aria-hidden', 'true'); };
+$('#openT').addEventListener('click', openT);
+q.addEventListener('input', drawList);
+lst.addEventListener('click', e => { const b = e.target.closest('.op'); if (!b) return; const i = +b.dataset.i; pick.has(i) ? pick.delete(i) : pick.add(i); drawList(); });
+ov.addEventListener('click', e => { if (e.target === ov || e.target.closest('[data-x]')) closeT(); const m = e.target.closest('.mode'); if (m) { mode = m.dataset.mode; ov.querySelectorAll('.mode').forEach(b => b.setAttribute('aria-pressed', b === m)); } });
+addEventListener('keydown', e => { if (e.key === 'Escape' && ov.classList.contains('open')) closeT(); });
+gox.addEventListener('click', () => {
+  const add = [...pick].map(i => ({ ...POOL[i], p: [...POOL[i].p], won: [] }));
+  kids.push(...add); closeT();
+  $('#cnt').textContent = kids.length;
+  const now = new Date(); $('#upd').textContent = `Atualizado às ${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+  render();
+  say(`${mode === 'novo' ? 'Treino novo aberto' : 'Último treino retomado'} para ${add.length} ${add.length > 1 ? 'alunos' : 'aluno'}. Eles já estão em aula.`, true);
+  const g = $('#grid'), last = g.children[g.children.length - 1]; if (last) $('.main').scrollTo({ top: last.offsetTop - 60, behavior: 'smooth' });
+});
 $('#dclose').addEventListener('click', closeDrawer);
 $('#reset').addEventListener('click', init);
 init();
