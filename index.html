@@ -46,7 +46,9 @@ button{font:inherit;color:inherit}
 /* navegação */
 .nav{position:fixed;top:0;left:0;right:0;z-index:40;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px max(5vw,16px);transition:background .3s,box-shadow .3s}
 .nav.solid{background:color-mix(in srgb,var(--fundo) 88%,transparent);backdrop-filter:blur(10px);box-shadow:0 1px 0 var(--linha)}
+.logobar{display:inline-flex;align-items:center;background:#fff;border-radius:10px;padding:7px 14px 8px;text-decoration:none;box-shadow:0 6px 20px -10px rgba(0,0,0,.5)}
 .nav .logo{font-size:30px}
+.nav .logo .a{color:#0b1f33}
 .nav ul{display:flex;gap:26px;list-style:none;margin:0;padding:0;font-weight:600;font-size:15px}
 .nav ul a{text-decoration:none;color:var(--suave)}
 .nav ul a:hover{color:var(--texto)}
@@ -61,7 +63,10 @@ button{font:inherit;color:inherit}
 .hero canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 #front{pointer-events:none}
 .hero .top{position:absolute;left:max(5vw,16px);right:max(5vw,16px);top:clamp(92px,13vh,150px);z-index:3;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:32px;align-items:end;pointer-events:none}
-.hero h1{font-size:clamp(46px,8.4vw,128px)}
+.hero h1{font-size:clamp(38px,5.8vw,100px)}
+.hero h1 .ln{white-space:nowrap}
+@media (max-width:1100px){.hero .top{grid-template-columns:1fr;gap:14px}.hint{display:none}}
+@media (max-width:520px){.hero h1{font-size:clamp(30px,9.6vw,46px)}}
 .hero h1 .ln{display:block;overflow:hidden;padding-bottom:.06em}
 .hero h1 .ln>span{display:inline-block;transform:translateY(105%);animation:rise 1s cubic-bezier(.2,.8,.2,1) forwards}
 .hero h1 .ln:nth-child(2)>span{animation-delay:.12s}
@@ -86,9 +91,27 @@ button{font:inherit;color:inherit}
 .marq .row b{color:var(--cloro);font-weight:800}
 
 /* dores */
-.pain{position:relative;overflow:hidden}
-.pain .water{position:absolute;left:0;right:0;bottom:0;height:calc(var(--lvl,0) * 1%);background:linear-gradient(var(--t3),var(--t4) 55%,var(--t6));transition:height .1s linear;z-index:0}
-.pain .water::before{content:"";position:absolute;left:0;right:0;top:-18px;height:20px;background:radial-gradient(14px 10px at 14px 20px,var(--t3) 98%,transparent) 0 0/28px 20px repeat-x;animation:surf 3s linear infinite}
+.pain{position:relative;overflow:hidden;background:#100c10;color:#f3e9ea;background-image:radial-gradient(70% 60% at 85% 0%,rgba(229,57,70,.18),transparent 70%),repeating-linear-gradient(135deg,rgba(255,255,255,.025) 0 2px,transparent 2px 18px)}
+.pain .lead{color:#c9b5b8}
+.pain .alert{display:inline-flex;align-items:center;gap:8px;margin-bottom:18px;padding:6px 12px;border-radius:999px;background:rgba(229,57,70,.14);color:#ff8a92;font-weight:700;font-size:13px;letter-spacing:.1em}
+.pain .alert i{width:8px;height:8px;border-radius:50%;background:#e53946;animation:blink 1.4s infinite}
+@keyframes blink{50%{opacity:.25}}
+.pain h2 s{text-decoration-color:#e53946;text-decoration-thickness:.08em}
+.pain .card{background:#1a1316;color:#f3e9ea;border:1px solid #3a2328;border-left:4px solid #e53946;box-shadow:0 24px 50px -30px rgba(0,0,0,.9)}
+.pain .card p{color:#c9b5b8}
+.pain .card .ic{background:rgba(229,57,70,.16);color:#ff6b75}
+.pain .card .n{position:absolute;top:22px;right:22px;display:flex;align-items:center;gap:6px;font-size:12px;font-weight:700;letter-spacing:.1em;color:#ff8a92}
+.pain .card .q{color:#ff8a92}
+.pain .card{position:relative}
+.pain .card.wide{background:var(--marinho);border:1px solid #1f3a4f;border-left:4px solid var(--cloro)}
+.pain .card.wide .n{color:var(--cloro)}
+.pain .card.wide p{color:#c7d6e0}
+.pain .card.wide .ic{background:var(--cloro);color:#06121c}
+.pain .cards .card{will-change:transform,opacity}
+.pain .foot{display:flex;flex-wrap:wrap;align-items:center;gap:18px 28px;margin-top:48px}
+.pain .foot p{color:#c9b5b8;max-width:46ch}
+.pain .water{position:absolute;left:0;right:0;bottom:0;height:calc(var(--lvl,0) * 1%);background:linear-gradient(#3a2a2e,#1c1417);opacity:.8;transition:height .1s linear;z-index:0}
+.pain .water::before{content:"";position:absolute;left:0;right:0;top:-18px;height:20px;background:radial-gradient(14px 10px at 14px 20px,#3a2a2e 98%,transparent) 0 0/28px 20px repeat-x;animation:surf 3s linear infinite}
 @keyframes surf{to{background-position:28px 0}}
 .pain .wrap{position:relative;z-index:1}
 .pain .head{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:40px;align-items:end;margin-bottom:56px}
@@ -103,6 +126,22 @@ button{font:inherit;color:inherit}
 .card.wide .ic{background:var(--cloro)}
 .reveal{opacity:0;transform:translateY(40px);transition:opacity .9s,transform .9s cubic-bezier(.2,.8,.2,1)}
 .reveal.in{opacity:1;transform:none}
+
+
+/* casos */
+.cases{background:var(--fundo)}
+.cases .head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:24px;margin-bottom:40px}
+.clist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.case{background:var(--sup);border-radius:20px;padding:30px;box-shadow:0 1px 0 var(--linha),0 18px 40px -28px rgba(11,31,51,.35);display:flex;flex-direction:column;gap:14px}
+.case .mark{height:72px;display:flex;align-items:center;border-bottom:1px solid var(--linha);padding-bottom:16px}
+.case .mark b{font-family:var(--disp);font-style:italic;font-weight:800;font-stretch:112%;font-size:clamp(26px,3vw,36px);letter-spacing:-.02em;line-height:1}
+.case .kind{font-size:13px;font-weight:700;letter-spacing:.1em;color:var(--clorot)}
+.case p{color:var(--suave)}
+.case .ok3{display:inline-flex;align-self:flex-start;align-items:center;gap:8px;padding:6px 12px;border-radius:999px;background:#e4f6e9;color:var(--sucesso);font-weight:700;font-size:14px}
+.sec-cta{display:flex;flex-wrap:wrap;align-items:center;gap:16px 24px;margin-top:40px}
+.sec-cta p{color:var(--suave);max-width:48ch}
+.demo .sec-cta p{color:#b9cad6}
+@media (max-width:900px){.clist{grid-template-columns:1fr}}
 
 /* demo */
 .demo{background:var(--marinho);color:#fff}
@@ -305,10 +344,11 @@ footer .logo{font-size:40px}
 <div class="cur" id="cur"></div>
 
 <header class="nav" id="nav">
-  <a class="logo" href="#top" aria-label="nado"><span class="a">nado</span><span class="b" aria-hidden="true">nado</span></a>
+  <a class="logobar" href="#top" aria-label="nado, voltar ao topo"><span class="logo"><span class="a">nado</span><span class="b" aria-hidden="true">nado</span></span></a>
   <ul>
     <li><a href="#dores">A escola</a></li>
     <li><a href="#demo">Testar o app</a></li>
+    <li><a href="#casos">Quem usa</a></li>
     <li><a href="#trilha">Níveis</a></li>
     <li><a href="#faq">Perguntas</a></li>
   </ul>
@@ -320,7 +360,7 @@ footer .logo{font-size:40px}
   <canvas id="front"></canvas>
 
   <div class="top">
-    <h1><span class="ln"><span>Da borda</span></span><span class="ln"><span>ao boletim.</span></span></h1>
+    <h1><span class="ln"><span>E se o pai visse</span></span><span class="ln"><span>cada braçada?</span></span></h1>
     <p>O professor registra a evolução de cada criança, habilidade por habilidade, no método da sua escola. A família vê cada conquista.</p>
   </div>
   <span class="hint">Passe o mouse na água</span>
@@ -339,38 +379,42 @@ footer .logo{font-size:40px}
   <div class="water" id="painWater"></div>
   <div class="wrap">
     <div class="head">
-      <h2>A criança evolui. O problema é que ninguém vê.</h2>
+      <div><span class="alert"><i></i>O QUE ACONTECE HOJE</span><h2>A criança evolui. O problema é que ninguém vê.</h2></div>
       <p class="lead">Escola de natação perde aluno no silêncio: o pai não sabe o que mudou desde março, o professor avalia de cabeça e o método da escola mora numa prancheta molhada.</p>
     </div>
     <div class="cards">
-      <article class="card tilt reveal">
+      <article class="card"><span class="n"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>PROBLEMA 01</span>
         <div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M9 3h6l1 3H8z"/><rect x="5" y="5" width="14" height="16" rx="2"/><path d="M9 11h6M9 15h4"/></svg></div>
         <h3>Avaliação no papel</h3>
         <p>Ficha que molha, planilha que ninguém atualiza, cada professor com o próprio critério.</p>
         <span class="q">"Ela já passou de nível?" "Acho que sim."</span>
       </article>
-      <article class="card tilt reveal">
+      <article class="card"><span class="n"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>PROBLEMA 02</span>
         <div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
         <h3>"Está há meses no mesmo nível"</h3>
         <p>Sem enxergar as pequenas vitórias, o pai acha que o filho parou. É aí que nasce o cancelamento.</p>
         <span class="q">O cancelamento começa antes da conversa.</span>
       </article>
-      <article class="card tilt reveal">
+      <article class="card"><span class="n"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>PROBLEMA 03</span>
         <div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><circle cx="8" cy="8" r="3"/><circle cx="16" cy="16" r="3"/><path d="M11 8h5a2 2 0 0 1 2 2v3M13 16H8a2 2 0 0 1-2-2v-3"/></svg></div>
         <h3>Trocou o professor, perdeu a história</h3>
         <p>Férias, rodízio, saída da equipe: o que se sabia sobre a criança vai embora junto.</p>
         <span class="q">O novo professor recomeça do zero.</span>
       </article>
-      <article class="card tilt reveal wide">
-        <div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#06121c" stroke-width="1.75" stroke-linecap="round"><path d="M3 12c2 2 4 2 6 0s4-2 6 0 4 2 6 0M3 17c2 2 4 2 6 0s4-2 6 0 4 2 6 0"/><path d="M12 3v6"/></svg></div>
-        <h3>O método é a coisa mais valiosa da escola. E ninguém fora da piscina enxerga.</h3>
-        <p>Níveis, toucas, pulseiras, fases: você criou um caminho. O nado transforma esse caminho em indicadores claros, mostra ao pai onde o filho está e o que vem depois, e dá à coordenação a visão de todas as turmas.</p>
-      </article>
-      <article class="card tilt reveal">
+      <article class="card"><span class="n"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>PROBLEMA 04</span>
         <div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M3 3v18h18"/><path d="M7 14l4-4 3 3 5-6"/></svg></div>
         <h3>Coordenação no escuro</h3>
         <p>Quantas crianças estão travadas na mesma habilidade? Que turma não é avaliada há um mês? Sem dado, só dá para chutar.</p>
       </article>
+      <article class="card wide"><span class="n">A SAÍDA</span>
+        <div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#06121c" stroke-width="1.75" stroke-linecap="round"><path d="M3 12c2 2 4 2 6 0s4-2 6 0 4 2 6 0M3 17c2 2 4 2 6 0s4-2 6 0 4 2 6 0"/><path d="M12 3v6"/></svg></div>
+        <h3>O método é a coisa mais valiosa da escola. E ninguém fora da piscina enxerga.</h3>
+        <p>Níveis, toucas, pulseiras, fases: você criou um caminho. O nado transforma esse caminho em indicadores claros, mostra ao pai onde o filho está e o que vem depois, e dá à coordenação a visão de todas as turmas.</p>
+      </article>
+    </div>
+    <div class="foot">
+      <a class="btn c mag" href="#contato">Quero parar de perder aluno</a>
+      <p>Cada mês sem mostrar a evolução é um mês em que o pai decide sozinho se vale a pena continuar.</p>
     </div>
   </div>
 </section>
@@ -426,6 +470,40 @@ footer .logo{font-size:40px}
       <p><b>A família vê conquistas e próximos passos.</b>Nunca "reprovado", nunca ranking entre crianças.</p>
       <p><b>A coordenação vê a criança por área.</b>Motor, cognitivo, afetivo e social, em todas as turmas e unidades.</p>
     </div>
+    <div class="sec-cta">
+      <a class="btn c mag" href="#contato">Quero isso na minha escola</a>
+      <p>Na demonstração, a gente mostra o painel com os níveis e as habilidades da sua escola.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band cases" id="casos">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <span class="tag" style="margin:0 0 10px;color:var(--clorot);font-weight:700;letter-spacing:.1em">QUEM JÁ USA</span>
+        <h2>Escolas que já mostram cada conquista.</h2>
+      </div>
+      <p class="lead">O nado nasceu dentro de piscinas de verdade, com turmas cheias, do bebê ao adulto.</p>
+    </div>
+    <div class="clist">
+      <article class="case reveal">
+        <div class="mark"><b>Unique Centro Aquático</b></div>
+        <span class="kind">CENTRO AQUÁTICO</span>
+        <p>Trilha infantil completa, do Natação Bebê ao Navegadores, e turmas de adulto avaliadas no mesmo painel, integrado ao EVO.</p>
+        <span class="ok3">✓ Usa o nado no dia a dia</span>
+      </article>
+      <article class="case reveal">
+        <div class="mark"><b>Winner Academia</b></div>
+        <span class="kind">ACADEMIA</span>
+        <p>A natação da academia avaliada habilidade por habilidade, com a evolução de cada aluno registrada pelos professores.</p>
+        <span class="ok3">✓ Usa o nado no dia a dia</span>
+      </article>
+    </div>
+    <div class="sec-cta">
+      <a class="btn p mag" href="#contato">Quero o nado na minha escola</a>
+      <p>A próxima escola a mostrar a evolução de cada criança pode ser a sua.</p>
+    </div>
   </div>
 </section>
 
@@ -445,6 +523,7 @@ footer .logo{font-size:40px}
       <div class="meta">
         <p>Exemplo de método com seis níveis. No nado você cadastra os seus: nomes, fases, habilidades e indicadores em etapas I, II e III.</p>
         <div class="skills" id="lvlSkills"></div>
+        <a class="btn p mag" href="#contato">Colocar meu método no nado</a>
       </div>
     </div>
   </div>
@@ -462,6 +541,7 @@ footer .logo{font-size:40px}
         <li><span><b>Do bebê ao atleta.</b> Trilha infantil por níveis e, para adultos e equipe, avaliação de tempos e média, metragens, cargas e ciclos de treino.</span></li>
         <li><span><b>Histórico que fica.</b> Trocou o professor, a evolução da criança continua lá. Com anotações por aluno e várias unidades no mesmo painel.</span></li>
       </ul>
+      <div class="sec-cta" style="margin-top:28px"><a class="btn p mag" href="#contato">Agendar uma demonstração</a></div>
     </div>
     <div class="voice tilt">
       <h3>Como o nado escreve para a família</h3>
@@ -481,12 +561,19 @@ footer .logo{font-size:40px}
       <div class="step reveal"><div class="w">Semana 2</div><h3>Professores na borda</h3><p>Treinamento rápido com a equipe e primeiras avaliações das turmas, com acompanhamento.</p></div>
       <div class="step reveal"><div class="w">Semana 3</div><h3>Primeiro boletim às famílias</h3><p>Comunicado pronto para os pais, cartaz para a recepção e o primeiro boletim chegando no celular deles.</p></div>
     </div>
+    <div class="sec-cta">
+      <a class="btn c mag" href="#contato">Começar a implantação</a>
+      <p>Em três semanas, os pais da sua escola recebem o primeiro boletim.</p>
+    </div>
   </div>
 </section>
 
 <section class="band" id="faq" style="padding-top:0">
   <div class="wrap faq">
-    <h2>Perguntas de quem tem escola</h2>
+    <div>
+      <h2>Perguntas de quem tem escola</h2>
+      <div class="sec-cta" style="margin-top:28px"><a class="btn g mag" href="#contato">Tirar minha dúvida com a gente</a></div>
+    </div>
     <div>
       <details open><summary>Funciona com o método que eu já uso?</summary><p>Sim. O nado não impõe método: você cadastra seus níveis, fases e habilidades, e liga cada nível a uma cor da trilha.</p></details>
       <details><summary>O professor vai perder tempo de aula?</summary><p>Não. A avaliação é tocar na habilidade e concluir a etapa. O professor vê só o que importa para ele: percentuais e pendências.</p></details>
@@ -749,7 +836,7 @@ let curLv = -1;
 const setLv = i => { if (i === curLv) return; curLv = i; lvlName.textContent = LV[i].n; lvlName.style.color = getComputedStyle(document.documentElement).colorScheme === 'dark' && i > 3 ? '#7fe4ee' : LV[i].c; lvlSkills.innerHTML = LV[i].s.map(s => `<span>${s}</span>`).join(''); };
 setLv(0);
 
-const painWater = $('#painWater'), pain = $('#dores');
+const painWater = $('#painWater'), pain = $('#dores'), painCards = RM ? [] : [...pain.querySelectorAll('.card')];
 const onScroll = () => {
   const y = scrollY;
   nav.classList.toggle('solid', y > hero.clientHeight * .6);
@@ -758,6 +845,13 @@ const onScroll = () => {
   const pr = pain.getBoundingClientRect();
   const pp = Math.max(0, Math.min(1, (innerHeight - pr.top) / (pr.height + innerHeight)));
   painWater.style.setProperty('--lvl', 0); painWater.style.height = (pp * 55) + '%';
+  // dores: cards entram da direita para o centro conforme a rolagem
+  painCards.forEach((c, i) => {
+    const r = c.getBoundingClientRect(), q = Math.max(0, Math.min(1, (innerHeight - r.top - i % 3 * 50) / (innerHeight * .55)));
+    const e2 = 1 - (1 - q) ** 3;
+    c.style.transform = `translateX(${(1 - e2) * (45 + i % 3 * 25)}vw) rotate(${(1 - e2) * 4}deg)`;
+    c.style.opacity = .15 + e2 * .85;
+  });
   // trilha
   const tr = trail.getBoundingClientRect();
   const p = Math.max(0, Math.min(1, -tr.top / (tr.height - innerHeight)));
