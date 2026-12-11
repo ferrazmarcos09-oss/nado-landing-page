@@ -1,0 +1,905 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nado para escolas</title>
+<meta name="claude:search" content="Landing page do nado, app em que o professor registra a evolução de cada criança na natação, habilidade por habilidade, e a escola mostra essa evolução às famílias. Abre com uma piscina animada que reage ao mouse e uma criança nadando na linha d'água, traz as dores das escolas, uma simulação clicável do app (professor, família e coordenação) e a trilha de níveis em seis cores.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@1,62..125,700..800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE  ocasião: landing de produto para dono de escola de natação; lúdica com critério
+   IDEA   a linha d'água do logo: tudo na página vive acima ou abaixo da superfície da piscina
+   PICTURE piscina viva no topo (ondas que respondem ao cursor) com uma criança nadando na superfície
+   COLOUR azulejo #f2f7f9 + marinho #0b1f33, água em cloro → trilha-4 → trilha-6, boia #ff5b3a só para conquista
+   TYPE   Archivo 800 itálico largura 112 (títulos) + Barlow (texto)
+   LAYOUT hero de tela cheia dividido pela superfície; dores; demo com dois celulares; raia de níveis presa no scroll; implantação; FAQ; CTA */
+:root{color-scheme:light dark;
+--fundo:light-dark(#f2f7f9,#06121c);--sup:light-dark(#ffffff,#0c1d2c);--linha:light-dark(#d3e1e8,#1f3a4f);
+--texto:light-dark(#0b1f33,#eaf4f8);--suave:light-dark(#4a6173,#93aebf);--clorot:light-dark(#007a8c,#19d3e6);
+--marinho:#0b1f33;--cloro:#19d3e6;--oncloro:#06121c;--boia:#ff5b3a;--onboia:#1a0a05;--sucesso:#16804a;--alerta:#a86a00;
+--t1:#c9f4f7;--t2:#7fe4ee;--t3:#22c4df;--t4:#1774b8;--t5:#2350ae;--t6:#1a2366;
+--prim:light-dark(#0b1f33,#19d3e6);--onprim:light-dark(#fff,#06121c);
+--disp:"Archivo",system-ui,sans-serif;--txt:"Barlow",system-ui,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--fundo);color:var(--texto);font:17px/1.55 var(--txt);overflow-x:clip}
+h1,h2,h3{font-family:var(--disp);font-style:italic;font-weight:800;font-stretch:112%;letter-spacing:-.02em;line-height:1.05;margin:0;text-wrap:balance}
+h2{font-size:clamp(32px,5vw,56px)}
+h3{font-size:22px}
+p{margin:0}
+a{color:inherit}
+button{font:inherit;color:inherit}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(56px,8vw,120px) max(5vw,16px)}
+.lead{font-size:clamp(18px,1.6vw,21px);color:var(--suave);max-width:60ch}
+
+/* logo: a fresta da linha d'água */
+.logo{position:relative;display:inline-block;font-family:var(--disp);font-style:italic;font-weight:800;font-stretch:112%;letter-spacing:-.01em;line-height:1;text-decoration:none}
+.logo span{display:block}
+.logo .a{color:var(--marinho);clip-path:inset(0 0 40% 0)}
+.logo .b{position:absolute;inset:0;color:var(--cloro);clip-path:inset(66% 0 0 0)}
+.logo.neg .a{color:#fff}
+
+/* navegação */
+.nav{position:fixed;top:0;left:0;right:0;z-index:40;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px max(5vw,16px);transition:background .3s,box-shadow .3s}
+.nav.solid{background:color-mix(in srgb,var(--fundo) 88%,transparent);backdrop-filter:blur(10px);box-shadow:0 1px 0 var(--linha)}
+.nav .logo{font-size:30px}
+.nav ul{display:flex;gap:26px;list-style:none;margin:0;padding:0;font-weight:600;font-size:15px}
+.nav ul a{text-decoration:none;color:var(--suave)}
+.nav ul a:hover{color:var(--texto)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 24px;border-radius:999px;border:0;font-weight:700;font-size:16px;text-decoration:none;cursor:pointer;will-change:transform;transition:background .2s,color .2s}
+.btn.p{background:var(--prim);color:var(--onprim)}
+.btn.c{background:var(--cloro);color:var(--oncloro)}
+.btn.g{background:transparent;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
+.btn:focus-visible,a:focus-visible,button:focus-visible{outline:2px solid var(--clorot);outline-offset:3px}
+
+/* hero */
+.hero{position:relative;height:100svh;min-height:640px;max-height:1100px;overflow:hidden;background:var(--fundo);background-image:linear-gradient(var(--linha) 1px,transparent 1px),linear-gradient(90deg,var(--linha) 1px,transparent 1px);background-size:56px 56px;cursor:none}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+#front{pointer-events:none}
+.hero .top{position:absolute;left:max(5vw,16px);right:max(5vw,16px);top:clamp(92px,13vh,150px);z-index:3;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:32px;align-items:end;pointer-events:none}
+.hero h1{font-size:clamp(46px,8.4vw,128px)}
+.hero h1 .ln{display:block;overflow:hidden;padding-bottom:.06em}
+.hero h1 .ln>span{display:inline-block;transform:translateY(105%);animation:rise 1s cubic-bezier(.2,.8,.2,1) forwards}
+.hero h1 .ln:nth-child(2)>span{animation-delay:.12s}
+@keyframes rise{to{transform:none}}
+.hero .top p{color:var(--suave);font-size:clamp(17px,1.5vw,20px);max-width:36ch;padding-bottom:12px}
+.hero .under{position:absolute;left:max(5vw,16px);right:max(5vw,16px);bottom:clamp(28px,6vh,64px);z-index:3;display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:20px;color:#fff}
+.hero .under p{max-width:34ch;font-size:clamp(17px,1.4vw,19px);font-weight:500}
+.hero .under .acts{display:flex;flex-wrap:wrap;gap:12px}
+.hero .under .btn.g{color:#fff}
+.hint{position:absolute;right:max(5vw,16px);top:50%;z-index:3;font-size:14px;font-weight:600;color:var(--suave);transform:translateY(-140%)}
+
+/* cursor */
+.cur{position:fixed;left:0;top:0;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;border:2px solid var(--texto);pointer-events:none;z-index:90;transition:width .25s,height .25s,margin .25s,background .25s,border-color .25s;mix-blend-mode:normal;opacity:0}
+.cur.on{opacity:1}
+.cur.wet{border-color:#fff;background:rgba(255,255,255,.18);width:22px;height:22px;margin:-11px 0 0 -11px}
+.cur.big{width:74px;height:74px;margin:-37px 0 0 -37px;background:color-mix(in srgb,var(--cloro) 25%,transparent);border-color:var(--cloro)}
+@media (hover:none){.cur{display:none}.hero{cursor:auto}}
+
+/* faixa de termos */
+.marq{background:var(--marinho);color:#fff;overflow:hidden;padding:22px 0;border-block:6px solid var(--cloro)}
+.marq .row{display:flex;gap:48px;white-space:nowrap;width:max-content;font-family:var(--disp);font-style:italic;font-weight:800;font-stretch:112%;font-size:clamp(28px,4vw,52px);will-change:transform}
+.marq .row b{color:var(--cloro);font-weight:800}
+
+/* dores */
+.pain{position:relative;overflow:hidden}
+.pain .water{position:absolute;left:0;right:0;bottom:0;height:calc(var(--lvl,0) * 1%);background:linear-gradient(var(--t3),var(--t4) 55%,var(--t6));transition:height .1s linear;z-index:0}
+.pain .water::before{content:"";position:absolute;left:0;right:0;top:-18px;height:20px;background:radial-gradient(14px 10px at 14px 20px,var(--t3) 98%,transparent) 0 0/28px 20px repeat-x;animation:surf 3s linear infinite}
+@keyframes surf{to{background-position:28px 0}}
+.pain .wrap{position:relative;z-index:1}
+.pain .head{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:40px;align-items:end;margin-bottom:56px}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.card{background:var(--sup);border-radius:20px;padding:28px;box-shadow:0 1px 0 var(--linha),0 18px 40px -28px rgba(11,31,51,.35);transform-style:preserve-3d;will-change:transform;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.card .ic{width:48px;height:48px;border-radius:12px;display:grid;place-items:center;background:var(--t1);color:var(--marinho);margin-bottom:18px}
+.card h3{margin-bottom:10px}
+.card p{color:var(--suave)}
+.card .q{display:block;margin-top:16px;font-weight:600;color:var(--texto);font-style:italic}
+.card.wide{grid-column:span 2;background:var(--marinho);color:#fff}
+.card.wide p{color:#c7d6e0}
+.card.wide .ic{background:var(--cloro)}
+.reveal{opacity:0;transform:translateY(40px);transition:opacity .9s,transform .9s cubic-bezier(.2,.8,.2,1)}
+.reveal.in{opacity:1;transform:none}
+
+/* demo */
+.demo{background:var(--marinho);color:#fff}
+.demo .lead{color:#b9cad6}
+.demo .head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:24px;margin-bottom:48px}
+.stage{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,.85fr);gap:28px;align-items:start}
+/* réplica do painel do nado (tema escuro do app) */
+.app{background:#06121c;border-radius:20px;overflow:hidden;box-shadow:0 0 0 1px #1f3a4f,0 40px 80px -30px rgba(0,0,0,.7);will-change:transform;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.appbar{display:flex;align-items:center;gap:6px;padding:10px 14px;background:#0a1824;border-bottom:1px solid #1f3a4f;font-size:13px;color:#93aebf}
+.appbar i{width:10px;height:10px;border-radius:50%;background:#1f3a4f}
+.appbar span{margin-left:10px}
+.appin{display:grid;grid-template-columns:150px minmax(0,1fr);height:640px}
+.side{background:#0a1824;padding:18px 12px;display:flex;flex-direction:column;gap:4px;font-size:14px;color:#93aebf}
+.logo.sm{font-size:34px;margin:0 0 18px 6px}
+.side small{font-size:12px;margin:12px 6px 4px}
+.side b{font-weight:600;padding:9px 10px;border-radius:10px}
+.side b.on{background:#163a57;color:#fff;box-shadow:inset 3px 0 0 var(--cloro)}
+.main{position:relative;padding:16px 18px;overflow-y:auto;color:#eaf4f8}
+.crumb{display:flex;flex-wrap:wrap;gap:6px;font-size:13px;color:#93aebf;padding-bottom:12px;border-bottom:1px solid #1f3a4f}
+.crumb b{color:#fff}
+.crumb .unit{margin-left:auto}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.ab{min-height:36px;padding:0 14px;border-radius:8px;border:0;background:var(--cloro);color:#06121c;font-weight:700;font-size:14px;cursor:pointer}
+.ab.g{background:#0c1d2c;color:#eaf4f8;box-shadow:inset 0 0 0 1px #1f3a4f}
+.inclass{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.inclass h4{margin:0;font-family:var(--txt);font-size:19px;font-weight:700}
+.cnt{background:#163a57;color:var(--cloro);border-radius:999px;padding:1px 9px;font-weight:700;font-size:13px}
+.inclass small{color:#93aebf;font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:12px}
+@media (max-width:1180px){.stage{grid-template-columns:minmax(0,1fr)}.stage .phone{max-width:380px;width:100%;justify-self:center}}
+.st{background:#0c1d2c;border:1px solid #1f3a4f;border-radius:12px;padding:14px}
+.st .top{display:flex;align-items:center;gap:10px}
+.av{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:#163a57;font-weight:700;font-size:14px}
+.st .who{flex:1;min-width:0}
+.st .nm{background:none;border:0;padding:0;font-weight:700;font-size:15px;color:#fff;cursor:pointer;text-align:left;text-decoration:underline;text-decoration-color:#1f3a4f;text-underline-offset:3px}
+.st .nm:hover{color:var(--cloro)}
+.pills{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.pill{white-space:nowrap;font-size:11px;font-weight:700;letter-spacing:.08em;padding:2px 8px;border-radius:6px}
+.pill.k{box-shadow:inset 0 0 0 1px #2c4a63;color:#93aebf}
+.ring{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:700;background:conic-gradient(var(--cloro) calc(var(--v)*1%),#1f3a4f 0);position:relative}
+.ring::before{content:"";position:absolute;inset:3px;border-radius:50%;background:#0c1d2c}
+.ring span{position:relative}
+.nx{margin-top:12px;background:#10273a;border-radius:10px;padding:12px}
+.nx small{font-size:11px;font-weight:700;letter-spacing:.1em;color:var(--cloro)}
+.nx h5{margin:4px 0 0;font-size:15px;font-weight:700}
+.bar{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin:10px 0 8px}
+.bar i{height:5px;border-radius:9px;background:#1f3a4f;transition:background .5s}
+.bar i.d{background:#1fa463}.bar i.c{background:var(--cloro)}
+.nx .ln{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.nx p{flex:1 1 150px;font-size:13px;color:#b9cad6}
+.go{flex:none;min-height:34px;padding:0 10px;border-radius:7px;border:1px solid #1f6b7a;background:#0f3442;color:var(--cloro);font-weight:700;font-size:13px;cursor:pointer}
+.go:hover{background:#13475a}
+.go:disabled{border-color:#1f3a4f;background:transparent;color:#1fa463;cursor:default}
+.st .ft{display:flex;justify-content:space-between;align-items:center;margin-top:10px;font-size:13px;color:#93aebf}
+.st .ft b{color:#fff}
+.vh{background:none;border:0;color:#93aebf;font-size:13px;cursor:pointer;padding:6px 0}
+.sks{display:none;margin-top:8px;border-top:1px solid #1f3a4f}
+.st.open .sks{display:block}
+.skr{display:grid;grid-template-columns:minmax(0,1fr) 60px;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid #16293a;font-size:13px}
+.skr small{display:block;color:#93aebf}
+.skr .bar{margin:0}
+.toast{position:absolute;left:18px;right:18px;bottom:16px;background:var(--boia);color:var(--onboia);border-radius:12px;padding:12px 16px;font-weight:700;font-size:15px;transform:translateY(16px);opacity:0;transition:.4s cubic-bezier(.2,.8,.2,1);z-index:6;pointer-events:none}
+.toast.info{background:#eaf4f8;color:#0b1f33}
+.toast.show{opacity:1;transform:none}
+.drawer{position:absolute;top:0;right:0;bottom:0;width:min(420px,100%);background:#0a1824;border-left:1px solid #1f3a4f;transform:translateX(102%);transition:transform .45s cubic-bezier(.2,.8,.2,1);z-index:5;display:flex;flex-direction:column}
+.drawer.open{transform:none}
+.dh{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;border-bottom:1px solid #1f3a4f}
+.dh button{background:none;border:0;color:#93aebf;font-size:18px;min-width:40px;min-height:40px;cursor:pointer}
+.db{padding:14px 16px;overflow-y:auto;display:grid;gap:12px;font-size:14px}
+.box{border:1px solid #1f3a4f;border-radius:12px;padding:12px}
+.box small{font-size:11px;font-weight:700;letter-spacing:.1em;color:#93aebf}
+.box p{color:#b9cad6;margin-top:6px}
+.area{display:grid;grid-template-columns:5.5em minmax(0,1fr) 3em 3.6em;gap:8px;align-items:center;padding:8px 10px;border:1px solid #1f3a4f;border-radius:10px;margin-top:6px}
+.area .m{height:6px;border-radius:9px;background:#1f3a4f;overflow:hidden}
+.area .m i{display:block;height:100%;background:var(--cloro);transition:width .6s}
+.area b{text-align:right;font-variant-numeric:tabular-nums}
+.area span:last-child{color:#93aebf;font-size:12px;text-align:right;white-space:nowrap}
+.phone{background:#f2f7f9;color:#0b1f33;border-radius:40px;padding:12px;box-shadow:0 0 0 2px #23405a,0 40px 80px -30px rgba(0,0,0,.7);will-change:transform;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.scr{border-radius:30px;background:#f2f7f9;overflow:hidden;height:600px;display:flex;flex-direction:column;position:relative}
+.sb{display:flex;justify-content:space-between;padding:12px 22px 4px;font-size:13px;font-weight:700}
+.bol-h{background:var(--t3);color:#06121c;padding:14px 18px 18px}
+.bol-h small{font-size:11px;font-weight:700;letter-spacing:.1em}
+.bol-h h3{font-size:30px}
+.kids{display:flex;gap:8px;padding:8px 14px 10px;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid #d3e1e8}
+.kids button{flex:none;display:flex;align-items:center;gap:6px;border:0;border-radius:999px;padding:4px 10px 4px 4px;background:#e1ecf1;color:#0b1f33;font:600 13px/1 Barlow,sans-serif;cursor:pointer}
+.kids button i{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:#0b1f33;color:#fff;font-style:normal;font-size:11px}
+.kids button[aria-selected=true]{background:#0b1f33;color:#fff}.kids button[aria-selected=true] i{background:var(--cloro);color:#06121c}
+.bol{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;scroll-behavior:smooth;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
+.bol:focus-visible{outline:2px solid var(--clorot);outline-offset:-2px}
+.bol-b{padding:16px 18px 22px;display:grid;gap:16px}
+.more{position:absolute;left:0;right:0;bottom:0;padding:26px 0 12px;text-align:center;font-size:12px;font-weight:700;color:#007a8c;background:linear-gradient(transparent,#f2f7f9 60%);pointer-events:none;transition:opacity .3s}
+.more.off{opacity:0}
+.bol .sk2{display:grid;gap:8px}
+.bol .sk2 div{display:grid;grid-template-columns:1fr auto;gap:2px 10px;align-items:center;background:#fff;border-radius:10px;padding:9px 11px}
+.bol .sk2 b{font-size:14px}.bol .sk2 em{font-style:normal;font-size:11px;font-weight:700;color:#4a6173;grid-column:1}
+.bol .sk2 .dots{grid-row:1/3;grid-column:2;display:flex;gap:4px}.bol .sk2 .dots i{width:10px;height:10px;border-radius:50%;background:#d3e1e8}.bol .sk2 .dots i.d{background:var(--t3)}
+.bol .sk2 div.ok2 em{color:var(--sucesso)}.bol .sk2 div.ok2 .dots i{background:var(--sucesso)}
+.bol .tl{list-style:none;margin:0;padding:0 0 0 14px;border-left:2px solid #c9f4f7;display:grid;gap:10px}
+.bol .tl li{position:relative;font-size:14px;line-height:1.35}.bol .tl li::before{content:"";position:absolute;left:-20px;top:4px;width:10px;height:10px;border-radius:50%;background:var(--t3);box-shadow:0 0 0 3px #f2f7f9}
+.bol .tl li.w::before{background:var(--sucesso)}.bol .tl small{display:block;font-size:12px;color:#4a6173;font-weight:600}
+.bol .lv{display:flex;flex-direction:column;gap:6px}.bol .lv div{display:flex;justify-content:space-between;align-items:center;border-radius:10px;padding:8px 11px;font-size:14px;font-weight:600;color:#06121c}.bol .lv small{font-weight:600;font-size:12px}
+.bol .note{background:#fff;border-radius:12px;padding:12px 14px;font-size:14px;line-height:1.45}.bol .note small{display:block;margin-top:6px;color:#4a6173;font-weight:600}
+.bol .new{background:var(--boia);color:var(--onboia);border-radius:12px;padding:12px 14px;font-weight:700;transition:transform .4s}
+.bol .new.pop{animation:pop .6s}
+@keyframes pop{40%{transform:scale(1.06)}}
+.bol .lab{font-size:12px;font-weight:600;letter-spacing:.12em;color:#4a6173}
+.bol .num{font-weight:700;font-size:40px;line-height:1;font-variant-numeric:tabular-nums}
+.bol .num small{font-size:16px;font-weight:500;color:#4a6173}
+.bol .next{color:#007a8c;font-weight:600}
+.bol .got{display:flex;flex-wrap:wrap;gap:6px}
+.bol .got span{font-size:13px;padding:5px 10px;border-radius:999px;background:#e4f6e9;color:var(--sucesso);font-weight:600}
+.bol .foot{border-top:1px solid #d3e1e8;padding-top:10px;text-align:center;font-size:13px;color:#4a6173}
+.tag{display:inline-block;font-size:13px;font-weight:600;color:#9fb6c6;margin-top:16px}
+.reset{background:none;border:0;color:var(--cloro);font-weight:700;cursor:pointer;padding:0;min-height:44px;text-decoration:underline}
+.lang{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:40px;color:#c7d6e0;font-size:15px}
+.lang b{display:block;color:#fff;font-size:17px;margin-bottom:4px}
+
+/* trilha */
+.trail{height:320vh;position:relative;background:var(--fundo)}
+.trail .pin{position:sticky;top:0;height:100svh;display:grid;grid-template-rows:auto 1fr auto;padding:clamp(80px,12vh,120px) max(5vw,16px) 48px;overflow:hidden}
+.trail .lvlname{font-family:var(--disp);font-style:italic;font-weight:800;font-stretch:112%;font-size:clamp(48px,11vw,170px);line-height:1;letter-spacing:-.03em;align-self:center;transition:color .4s}
+.lane{position:relative;height:120px;border-radius:20px;display:grid;grid-template-columns:repeat(6,1fr);overflow:hidden}
+.lane div{display:flex;align-items:flex-end;padding:12px 14px;font-weight:600;font-size:14px}
+.lane div:nth-child(-n+3){color:#06121c}.lane div:nth-child(n+4){color:#fff}
+.lane .rope{position:absolute;left:0;right:0;top:44px;height:6px;background:repeating-linear-gradient(90deg,#fff 0 12px,var(--boia) 12px 24px);opacity:.8}
+.lane .tok{position:absolute;top:22px;left:0;width:64px;height:48px;transform:translateX(calc(var(--p,0) * (100cqw - 64px)));transition:transform .1s linear}
+.lane{container-type:inline-size}
+.trail .meta{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;align-items:end;margin-top:18px}
+.trail .meta p{max-width:52ch;color:var(--suave)}
+.trail .skills{display:flex;flex-wrap:wrap;gap:8px}
+.trail .skills span{padding:8px 14px;border-radius:999px;background:var(--sup);border:1px solid var(--linha);font-weight:600;font-size:14px}
+
+/* implantação */
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:48px}
+.step{border-top:3px solid var(--texto);padding-top:20px}
+.step .w{font-weight:700;color:var(--clorot);margin-bottom:8px}
+.step p{color:var(--suave);margin-top:10px}
+.who{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:start}
+.checks{display:grid;gap:14px;margin-top:28px;padding:0;list-style:none}
+.checks li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px}
+.checks li::before{content:"";width:22px;height:22px;margin-top:3px;border-radius:50%;background:var(--cloro) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2306121c' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5L20 7'/%3E%3C/svg%3E") center/14px no-repeat}
+.voice{background:var(--sup);border-radius:20px;padding:28px;display:grid;gap:18px;box-shadow:0 1px 0 var(--linha)}
+.voice div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;font-size:15px}
+.voice s{color:var(--suave);text-decoration-color:#c2321f}
+.voice em{font-style:normal;font-weight:600;color:var(--sucesso)}
+
+/* faq */
+.faq{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:56px}
+details{border-top:1px solid var(--linha);padding:18px 0}
+details:last-child{border-bottom:1px solid var(--linha)}
+summary{cursor:pointer;font-weight:700;font-size:19px;list-style:none;display:flex;justify-content:space-between;gap:16px;min-height:32px;align-items:center}
+summary::after{content:"+";font-size:26px;color:var(--clorot);transition:transform .3s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{color:var(--suave);margin-top:10px;max-width:62ch}
+
+/* cta */
+.cta{position:relative;overflow:hidden;background:linear-gradient(var(--t3),var(--t4) 45%,var(--t6));color:#fff}
+.cta canvas{position:absolute;inset:0;width:100%;height:100%}
+.cta .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:48px;align-items:center}
+.cta h2{font-size:clamp(38px,6vw,80px)}
+.cta .lead{color:#e3f6fb;margin-top:18px}
+form{background:#fff;color:#0b1f33;border-radius:20px;padding:28px;display:grid;gap:14px}
+label{font-weight:600;font-size:14px;display:grid;gap:6px}
+input,select{font:inherit;font-size:16px;min-height:48px;border-radius:12px;border:1px solid #d3e1e8;padding:0 14px;background:#f2f7f9;color:#0b1f33}
+input:focus,select:focus{outline:2px solid #007a8c;outline-offset:1px}
+.ok{display:none;padding:14px;border-radius:12px;background:#e4f6e9;color:var(--sucesso);font-weight:600}
+.small{font-size:13px;color:#4a6173}
+footer{background:var(--marinho);color:#93aebf;padding:40px max(5vw,16px);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:20px}
+footer .logo{font-size:40px}
+
+@media (max-width:900px){
+.nav ul{display:none}
+.hero .top{grid-template-columns:1fr;gap:12px}
+.hero .top p{font-size:16px;padding-bottom:0}
+.nav .btn{min-height:44px;padding:0 16px;font-size:14px}
+.hint{display:none}
+.pain .head,.who,.faq,.cta .wrap{grid-template-columns:1fr;gap:28px}
+.cards{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.stage{grid-template-columns:minmax(0,1fr)}
+.stage .phone{max-width:380px;width:100%;justify-self:center}
+.appin{grid-template-columns:minmax(0,1fr)}
+.side{display:none}
+.steps,.lang{grid-template-columns:1fr}
+}
+@media (max-width:600px){
+.cards,.stage,.grid{grid-template-columns:minmax(0,1fr)}
+.appin{height:680px}
+.crumb .unit{display:none}
+.card.wide{grid-column:auto}
+.lane{height:96px}.lane div{font-size:0}.lane .rope{top:34px}.lane .tok{top:14px}
+.hero .under{flex-direction:column;align-items:flex-start}
+.scr{height:560px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.hero h1 .ln>span{transform:none}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<div class="cur" id="cur"></div>
+
+<header class="nav" id="nav">
+  <a class="logo" href="#top" aria-label="nado"><span class="a">nado</span><span class="b" aria-hidden="true">nado</span></a>
+  <ul>
+    <li><a href="#dores">A escola</a></li>
+    <li><a href="#demo">Testar o app</a></li>
+    <li><a href="#trilha">Níveis</a></li>
+    <li><a href="#faq">Perguntas</a></li>
+  </ul>
+  <a class="btn p mag" href="#contato">Ver demonstração</a>
+</header>
+
+<section class="hero" id="top">
+  <canvas id="back"></canvas>
+  <canvas id="front"></canvas>
+
+  <div class="top">
+    <h1><span class="ln"><span>Da borda</span></span><span class="ln"><span>ao boletim.</span></span></h1>
+    <p>O professor registra a evolução de cada criança, habilidade por habilidade, no método da sua escola. A família vê cada conquista.</p>
+  </div>
+  <span class="hint">Passe o mouse na água</span>
+  <div class="under">
+    <p>Cada etapa vencida na piscina vira uma conquista que os pais acompanham no celular.</p>
+    <div class="acts">
+      <a class="btn c mag" href="#demo">Testar o app agora</a>
+      <a class="btn g mag" href="#contato">Falar com a gente</a>
+    </div>
+  </div>
+</section>
+
+<div class="marq" aria-hidden="true"><div class="row" id="marq"></div></div>
+
+<section class="band pain" id="dores">
+  <div class="water" id="painWater"></div>
+  <div class="wrap">
+    <div class="head">
+      <h2>A criança evolui. O problema é que ninguém vê.</h2>
+      <p class="lead">Escola de natação perde aluno no silêncio: o pai não sabe o que mudou desde março, o professor avalia de cabeça e o método da escola mora numa prancheta molhada.</p>
+    </div>
+    <div class="cards">
+      <article class="card tilt reveal">
+        <div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M9 3h6l1 3H8z"/><rect x="5" y="5" width="14" height="16" rx="2"/><path d="M9 11h6M9 15h4"/></svg></div>
+        <h3>Avaliação no papel</h3>
+        <p>Ficha que molha, planilha que ninguém atualiza, cada professor com o próprio critério.</p>
+        <span class="q">"Ela já passou de nível?" "Acho que sim."</span>
+      </article>
+      <article class="card tilt reveal">
+        <div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+        <h3>"Está há meses no mesmo nível"</h3>
+        <p>Sem enxergar as pequenas vitórias, o pai acha que o filho parou. É aí que nasce o cancelamento.</p>
+        <span class="q">O cancelamento começa antes da conversa.</span>
+      </article>
+      <article class="card tilt reveal">
+        <div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><circle cx="8" cy="8" r="3"/><circle cx="16" cy="16" r="3"/><path d="M11 8h5a2 2 0 0 1 2 2v3M13 16H8a2 2 0 0 1-2-2v-3"/></svg></div>
+        <h3>Trocou o professor, perdeu a história</h3>
+        <p>Férias, rodízio, saída da equipe: o que se sabia sobre a criança vai embora junto.</p>
+        <span class="q">O novo professor recomeça do zero.</span>
+      </article>
+      <article class="card tilt reveal wide">
+        <div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#06121c" stroke-width="1.75" stroke-linecap="round"><path d="M3 12c2 2 4 2 6 0s4-2 6 0 4 2 6 0M3 17c2 2 4 2 6 0s4-2 6 0 4 2 6 0"/><path d="M12 3v6"/></svg></div>
+        <h3>O método é a coisa mais valiosa da escola. E ninguém fora da piscina enxerga.</h3>
+        <p>Níveis, toucas, pulseiras, fases: você criou um caminho. O nado transforma esse caminho em indicadores claros, mostra ao pai onde o filho está e o que vem depois, e dá à coordenação a visão de todas as turmas.</p>
+      </article>
+      <article class="card tilt reveal">
+        <div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M3 3v18h18"/><path d="M7 14l4-4 3 3 5-6"/></svg></div>
+        <h3>Coordenação no escuro</h3>
+        <p>Quantas crianças estão travadas na mesma habilidade? Que turma não é avaliada há um mês? Sem dado, só dá para chutar.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="band demo" id="demo">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <h2>Teste agora, como se estivesse na borda.</h2>
+        <p class="lead" style="margin-top:16px">Este é o painel do professor com a aula aberta. Conclua uma etapa e veja o boletim da família mudar na hora.</p>
+      </div>
+      <button class="reset" id="reset" type="button">Recomeçar a simulação</button>
+    </div>
+    <div class="stage">
+      <div class="app tilt soft">
+        <div class="appbar"><i></i><i></i><i></i><span>nado · Painel gerencial</span></div>
+        <div class="appin">
+          <nav class="side" aria-hidden="true">
+            <span class="logo neg sm"><span class="a">nado</span><span class="b">nado</span></span>
+            <small>Academia</small>
+            <b class="on">Painel Gerencial</b><b>Avaliações</b><b>Treinos</b>
+            <small>Cadastros</small>
+            <b>Usuários</b><b>Unidades</b>
+          </nav>
+          <div class="main">
+            <div class="crumb">Academia › <b>Painel Gerencial</b><span class="unit">Unidade Escola Exemplo</span></div>
+            <div class="tools"><button class="ab" type="button" data-fake="Abrir treino: o professor escolhe a piscina e a turma, e os alunos aparecem aqui.">+ Abrir treino</button><button class="ab g" type="button" data-fake="Sincronizar EVO: puxa alunos e turmas do sistema da academia.">↻ Sincronizar EVO</button></div>
+            <div class="inclass"><h4>Alunos em aula</h4><span class="cnt" id="cnt">4</span><small id="upd">Atualizado às 17:02</small></div>
+            <div class="grid" id="grid"></div>
+            <div class="toast" id="toast"></div>
+            <aside class="drawer" id="drawer" aria-hidden="true">
+              <div class="dh"><b>Avaliar etapas</b><button type="button" id="dclose" aria-label="Fechar">✕</button></div>
+              <div class="db" id="dbody"></div>
+            </aside>
+          </div>
+        </div>
+      </div>
+      <div class="phone">
+        <div class="scr">
+          <div class="sb"><span>17:02</span><span>Família</span></div>
+          <div class="kids" id="kids" role="tablist" aria-label="Perfis"></div>
+          <div class="bol" id="bol" tabindex="0" aria-label="Perfil do aluno">
+            <div class="bol-h"><small>ESCOLA EXEMPLO · DEZEMBRO</small><h3 id="bName">Helena</h3><span id="bLvl">Exploradores · fase Marinheiro</span></div>
+            <div class="bol-b" id="bolB"></div>
+          </div>
+          <div class="more" id="more">Role para ver o histórico ↓</div>
+        </div>
+      </div>
+    </div>
+    <span class="tag">Telas reproduzidas do nado com crianças fictícias. Clique no nome de uma criança para abrir a avaliação completa. No celular, toque num perfil e role para ver tudo o que ela já conquistou.</span>
+    <div class="lang">
+      <p><b>O professor vê a próxima etapa de cada aluno.</b>Abre o treino, toca em "Concluir etapa" e segue com a aula.</p>
+      <p><b>A família vê conquistas e próximos passos.</b>Nunca "reprovado", nunca ranking entre crianças.</p>
+      <p><b>A coordenação vê a criança por área.</b>Motor, cognitivo, afetivo e social, em todas as turmas e unidades.</p>
+    </div>
+  </div>
+</section>
+
+<section class="trail" id="trilha">
+  <div class="pin">
+    <div>
+      <h2>Seu método, em seis cores.</h2>
+      <p class="lead" style="margin-top:12px">Cada escola liga os próprios níveis à trilha, do mais claro ao mais escuro, como as pulseiras por conquista.</p>
+    </div>
+    <div class="lvlname" id="lvlName">Natação Bebê</div>
+    <div>
+      <div class="lane" id="lane">
+        <div style="background:var(--t1)">Natação Bebê</div><div style="background:var(--t2)">Descobridores</div><div style="background:var(--t3)">Exploradores</div><div style="background:var(--t4)">Aventureiros</div><div style="background:var(--t5)">Conquistadores</div><div style="background:var(--t6)">Navegadores</div>
+        <span class="rope"></span>
+        <svg class="tok" viewBox="0 0 64 48" aria-hidden="true"><circle cx="46" cy="22" r="12" fill="#f0b386"/><path d="M34 22a12 12 0 0 1 24-3l-1 4q-11-7-22 2z" fill="#ff5b3a"/><path d="M4 26q18-8 34-2v8q-16 4-34 0z" fill="#0b1f33"/></svg>
+      </div>
+      <div class="meta">
+        <p>Exemplo de método com seis níveis. No nado você cadastra os seus: nomes, fases, habilidades e indicadores em etapas I, II e III.</p>
+        <div class="skills" id="lvlSkills"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="como">
+  <div class="wrap who">
+    <div>
+      <h2>Fala como um bom professor de crianças. Registra como um técnico.</h2>
+      <ul class="checks">
+        <li><span><b>Painel da aula ao vivo.</b> O professor abre o treino e vê quem está na água, a próxima etapa de cada um e conclui com um toque.</span></li>
+        <li><span><b>Habilidade por habilidade, em três etapas.</b> Cada nível tem fases, habilidades e indicadores I, II e III, do jeito que a sua escola ensina.</span></li>
+        <li><span><b>A criança inteira, não só a técnica.</b> O progresso aparece por área: motor, cognitivo, afetivo e social.</span></li>
+        <li><span><b>Integrado ao EVO.</b> Alunos e turmas sincronizados com o sistema da academia, sem cadastro duplo.</span></li>
+        <li><span><b>Do bebê ao atleta.</b> Trilha infantil por níveis e, para adultos e equipe, avaliação de tempos e média, metragens, cargas e ciclos de treino.</span></li>
+        <li><span><b>Histórico que fica.</b> Trocou o professor, a evolução da criança continua lá. Com anotações por aluno e várias unidades no mesmo painel.</span></li>
+      </ul>
+    </div>
+    <div class="voice tilt">
+      <h3>Como o nado escreve para a família</h3>
+      <div><s>Não flutua sozinha</s><em>Já flutua com apoio do espaguete</em></div>
+      <div><s>Reprovado no nível</s><em>Em desenvolvimento</em></div>
+      <div><s>3º melhor da turma</s><em>12 conquistas neste nível</em></div>
+      <div><s>Precisa melhorar a respiração</s><em>Próximo passo: controlar o tempo de sopro</em></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <div class="wrap">
+    <h2>Implantação guiada, em três semanas.</h2>
+    <div class="steps">
+      <div class="step reveal"><div class="w">Semana 1</div><h3>Seu método no app</h3><p>A gente senta com a coordenação e cadastra níveis, fases, habilidades e indicadores do jeito que a escola já ensina.</p></div>
+      <div class="step reveal"><div class="w">Semana 2</div><h3>Professores na borda</h3><p>Treinamento rápido com a equipe e primeiras avaliações das turmas, com acompanhamento.</p></div>
+      <div class="step reveal"><div class="w">Semana 3</div><h3>Primeiro boletim às famílias</h3><p>Comunicado pronto para os pais, cartaz para a recepção e o primeiro boletim chegando no celular deles.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="faq" style="padding-top:0">
+  <div class="wrap faq">
+    <h2>Perguntas de quem tem escola</h2>
+    <div>
+      <details open><summary>Funciona com o método que eu já uso?</summary><p>Sim. O nado não impõe método: você cadastra seus níveis, fases e habilidades, e liga cada nível a uma cor da trilha.</p></details>
+      <details><summary>O professor vai perder tempo de aula?</summary><p>Não. A avaliação é tocar na habilidade e concluir a etapa. O professor vê só o que importa para ele: percentuais e pendências.</p></details>
+      <details><summary>O que os pais recebem?</summary><p>Um boletim com as conquistas da criança no nível, os próximos passos e a marca da sua escola. Sem comparação com outras crianças.</p></details>
+      <details><summary>Conversa com o sistema da minha academia?</summary><p>Com o EVO, sim: um botão sincroniza alunos e turmas. Para outros sistemas, a gente avalia na demonstração.</p></details>
+      <details><summary>E as turmas de adulto e a equipe de natação?</summary><p>Também entram. Adultos seguem níveis como Iniciação, Aperfeiçoamento e Condicionamento, e atletas têm avaliação de tempos e histórico de treinos.</p></details>
+      <details><summary>Serve para escola pequena?</summary><p>Serve. Se você tem uma turma ou cinquenta, o ganho é o mesmo: o pai enxerga a evolução e a escola deixa de depender da memória do professor.</p></details>
+      <details><summary>Quem faz a implantação?</summary><p>A gente. Cadastro do método, treinamento da equipe e material de comunicação para os pais estão inclusos.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="band cta" id="contato">
+  <canvas id="bub"></canvas>
+  <div class="wrap">
+    <div>
+      <h2>Mostre aos pais o que acontece dentro da piscina.</h2>
+      <p class="lead">Agende 20 minutos. A gente mostra o nado com o seu método e monta a implantação com a sua equipe.</p>
+    </div>
+    <form id="form">
+      <label for="f-nome">Seu nome<input id="f-nome" name="nome" required autocomplete="name"></label>
+      <label for="f-escola">Nome da escola<input id="f-escola" name="escola" required></label>
+      <label for="f-zap">WhatsApp<input id="f-zap" name="zap" type="tel" inputmode="tel" required placeholder="(11) 90000-0000"></label>
+      <label for="f-alunos">Quantas crianças na natação?<select id="f-alunos" name="alunos"><option>Até 100</option><option>100 a 300</option><option>300 a 600</option><option>Mais de 600</option></select></label>
+      <button class="btn p mag" type="submit">Quero ver o nado na minha escola</button>
+      <div class="ok" id="ok">Recebido. A gente chama você no WhatsApp para marcar a demonstração.</div>
+      <span class="small">Formulário de demonstração: ainda não envia para lugar nenhum.</span>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span class="logo neg"><span class="a">nado</span><span class="b" aria-hidden="true">nado</span></span>
+    <span>nado.app · avaliação de natação infantil para escolas</span>
+  </div>
+</footer>
+
+<script>
+{
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const fine = matchMedia('(hover:hover)').matches;
+const $ = s => document.querySelector(s);
+
+/* ---------- cursor + botões magnéticos + cartões inclinados ---------- */
+const cur = $('#cur');
+let mx = -100, my = -100;
+addEventListener('pointermove', e => { mx = e.clientX; my = e.clientY; cur.classList.add('on'); cur.style.transform = `translate(${mx}px,${my}px)`; });
+if (fine && !RM) {
+  document.querySelectorAll('.mag').forEach(b => {
+    b.addEventListener('pointermove', e => { const r = b.getBoundingClientRect(); b.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * .25}px,${(e.clientY - r.top - r.height / 2) * .35}px)`; cur.classList.add('big'); });
+    b.addEventListener('pointerleave', () => { b.style.transform = ''; cur.classList.remove('big'); });
+  });
+  document.querySelectorAll('.tilt').forEach(c => {
+    const k = c.classList.contains('soft') ? 5 : 9;
+    c.addEventListener('pointermove', e => { const r = c.getBoundingClientRect(); const x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5; c.style.transition = 'transform .12s'; c.style.transform = `perspective(900px) rotateY(${x * k}deg) rotateX(${-y * k}deg) translateY(-4px)`; });
+    c.addEventListener('pointerleave', () => { c.style.transition = ''; c.style.transform = ''; });
+  });
+}
+
+/* ---------- navegação ---------- */
+const nav = $('#nav');
+
+/* ---------- piscina do hero: duas raias, dois nadadores de crawl ---------- */
+const hero = $('#top'), back = $('#back'), front = $('#front');
+const bx = back.getContext('2d'), fx = front.getContext('2d');
+let W = 0, H = 0, DPR = 1, N = 0, SP = 10, base = 0, LEN = 260;
+let h = [], v = [], drops = [], bubbles = [];
+const resize = () => {
+  DPR = Math.min(devicePixelRatio || 1, 2);
+  W = hero.clientWidth; H = hero.clientHeight;
+  for (const c of [back, front]) { c.width = W * DPR; c.height = H * DPR; }
+  bx.setTransform(DPR, 0, 0, DPR, 0, 0); fx.setTransform(DPR, 0, 0, DPR, 0, 0);
+  N = Math.ceil(W / SP) + 2; h = new Array(N).fill(0); v = new Array(N).fill(0);
+  base = H * (W < 600 ? .56 : .6);
+  LEN = Math.max(200, Math.min(470, W * .32));
+  if (!running) draw(0);
+};
+const surf = x => { const i = Math.max(0, Math.min(N - 2, x / SP)); const a = Math.floor(i), t = i - a; return base + (h[a] || 0) * (1 - t) + (h[a + 1] || 0) * t; };
+const poke = (x, f) => { const i = Math.round(x / SP); for (let k = -3; k <= 3; k++) { const j = i + k; if (j > 0 && j < N - 1) v[j] += f * (1 - Math.abs(k) / 4); } };
+let clock = 0;
+const wave = x => Math.sin(x * .012 + clock * 1.6) * 4 + Math.sin(x * .031 - clock * 1.1) * 2;
+const level = x => surf(x) + wave(x);
+
+let hx = -1, hy = -1, phx = -1, phy = -1;
+const dry = () => { hx = -1; phx = -1; cur.classList.remove('wet'); };
+hero.addEventListener('pointermove', e => {
+  const r = hero.getBoundingClientRect(); hx = e.clientX - r.left; hy = e.clientY - r.top;
+  const s = surf(hx);
+  cur.classList.toggle('wet', hy > s);
+  if (phx >= 0 && Math.abs(hy - s) < 70) poke(hx, Math.max(-10, Math.min(10, (hy - phy) * .7 + (hx - phx) * .06)));
+  if (hy > s + 20 && Math.random() < .3) bubbles.push({ x: hx, y: hy, r: 2 + Math.random() * 4, vy: .6 + Math.random(), w: Math.random() * 6 });
+  phx = hx; phy = hy;
+});
+hero.addEventListener('pointerleave', dry);
+hero.addEventListener('pointerdown', e => {
+  const r = hero.getBoundingClientRect(), x = e.clientX - r.left;
+  poke(x, 18);
+  for (let i = 0; i < 18; i++) drops.push({ x, y: surf(x), vx: (Math.random() - .5) * 6, vy: -3 - Math.random() * 6, r: 2 + Math.random() * 3 });
+});
+
+/* nadador desenhado em coordenadas próprias: ombro em (0,0), linha d'água em y≈0, olhando para +x */
+const SK = { a: '#f0b386', b: '#cf8c5f' };
+const ease = q => q < .5 ? 2 * q * q : 1 - (-2 * q + 2) ** 2 / 2;
+const limb = (ctx, x, y, ang, len) => [x + Math.cos(ang) * len, y + Math.sin(ang) * len];
+const seg = (ctx, x1, y1, x2, y2, w, c) => { ctx.strokeStyle = c; ctx.lineWidth = w; ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke(); };
+const drawArm = (ctx, ph, c) => {
+  // 0–.62 puxada debaixo d'água (cotovelo alto), .62–1 recuperação: cotovelo sobe, mão passa rente à água
+  const P = .62; let ex, ey, wx, wy, fa;
+  if (ph < P) {
+    const q = ph / P, th = ease(q) * Math.PI, b = Math.sin(Math.PI * q) * .75;
+    [ex, ey] = limb(ctx, 0, 0, th, 30); fa = th + b; [wx, wy] = limb(ctx, ex, ey, fa, 28);
+  } else {
+    const q = ease((ph - P) / (1 - P));
+    ex = -Math.cos(Math.PI * q) * 30 - Math.sin(Math.PI * q) * 12; ey = -Math.sin(Math.PI * q) * 22;
+    const r = q ** .7; fa = (Math.PI - .1) * (1 - r) + .12 * r; [wx, wy] = limb(ctx, ex, ey, fa, 28);
+  }
+  const [hx2, hy2] = limb(ctx, wx, wy, fa - .15, 11);
+  seg(ctx, 0, 0, ex, ey, 11, c); seg(ctx, ex, ey, wx, wy, 9, c); seg(ctx, wx, wy, hx2, hy2, 8, c);
+  return [hx2, hy2];
+};
+const drawLeg = (ctx, ph, c, suit) => {
+  const k = Math.sin(ph * Math.PI * 2);
+  const a1 = Math.PI - .06 + k * .2, a2 = a1 + Math.max(0, Math.sin(ph * Math.PI * 2 + .9)) * .45;
+  const [kx, ky] = limb(ctx, -60, 6, a1, 44), [ax, ay] = limb(ctx, kx, ky, a2, 42), [fx2, fy2] = limb(ctx, ax, ay, a2 - .25, 15);
+  seg(ctx, -60, 6, kx, ky, 15, c); seg(ctx, kx, ky, ax, ay, 11, c); seg(ctx, ax, ay, fx2, fy2, 8, c);
+  if (suit) seg(ctx, -60, 6, -60 + Math.cos(a1) * 22, 6 + Math.sin(a1) * 22, 16.5, suit);
+  return [fx2, fy2];
+};
+const swimmers = [
+  { d: 1, sc: 1, off: 0, cap: '#19d3e6', suit: '#0b1f33', T: 1.3, x: .15, lane: 0 },
+  { d: -1, sc: .7, off: .37, cap: '#f2f7f9', suit: '#1a2366', T: 1.18, x: .8, lane: -1 }
+];
+const drawSwimmer = (ctx, S, t) => {
+  const s = LEN / 240 * S.sc, len = 240 * s;
+  const tt = t + S.off * S.T;
+  const cyc = tt / S.T, ph = cyc % 1;
+  const stroke = Math.floor(cyc * 2), sp = (cyc * 2) % 1;
+  // respira a cada 3 braçadas: cabeça gira para fora da água e volta
+  const br = stroke % 3 === 2 ? Math.sin(Math.PI * Math.min(1, sp / .8)) ** 1.4 : 0;
+  const toViewer = Math.floor(stroke / 3) % 2 === 0;
+  const X = S.px, Yw = level(X) + S.lane * 7;
+  ctx.save(); ctx.translate(X, Yw + 4 * s + Math.sin(cyc * Math.PI * 4) * 1.2 * s); ctx.scale(S.d * s, s);
+  ctx.rotate(Math.sin(cyc * Math.PI * 4) * .015);
+  ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  // braço e perna de trás
+  drawArm(ctx, (ph + .5) % 1, SK.b);
+  drawLeg(ctx, (tt / (S.T / 3) + .5) % 1, SK.b, S.suit);
+  // tronco
+  const tg = ctx.createLinearGradient(0, -8, 0, 18); tg.addColorStop(0, '#f6c49c'); tg.addColorStop(1, '#c98457');
+  ctx.fillStyle = tg; ctx.beginPath(); ctx.roundRect(-70, -7, 82, 24, 12); ctx.fill();
+  ctx.fillStyle = S.suit; ctx.beginPath(); ctx.roundRect(-74, -5, 30, 22, 10); ctx.fill();
+  ctx.fillStyle = '#19d3e6'; ctx.fillRect(-60, -5, 3, 22);
+  // perna da frente
+  const foot = drawLeg(ctx, (tt / (S.T / 3)) % 1, SK.a, S.suit);
+  // cabeça: abaixo da linha d'água, sobe e gira na respiração
+  const hx0 = 22 - br * 3, hy0 = 5 - br * 9;
+  ctx.fillStyle = SK.a; ctx.beginPath(); ctx.arc(hx0 - 9, hy0 + 2, 7, 0, 7); ctx.fill();
+  ctx.beginPath(); ctx.arc(hx0, hy0, 12, 0, 7); ctx.fill();
+  const rot = br * (toViewer ? -1.1 : -.9);
+  ctx.fillStyle = S.cap; ctx.beginPath(); ctx.arc(hx0, hy0, 12.6, Math.PI * .92 + rot, Math.PI * 1.98 + rot); ctx.closePath(); ctx.fill();
+  if (!(br > .5 && !toViewer)) {
+    const ga = .55 + rot, gx = hx0 + Math.cos(ga) * 9, gy = hy0 + Math.sin(ga) * 9;
+    ctx.fillStyle = '#0b1f33'; ctx.beginPath(); ctx.ellipse(gx, gy, 5, 3.6, ga, 0, 7); ctx.fill();
+    ctx.fillStyle = '#19d3e6'; ctx.beginPath(); ctx.ellipse(gx, gy, 2.8, 2, ga, 0, 7); ctx.fill();
+  }
+  if (br > .45 && toViewer) { ctx.fillStyle = '#7a3324'; ctx.beginPath(); ctx.ellipse(hx0 + 6, hy0 + 7, 3, 2.4 * br, 0, 0, 7); ctx.fill(); }
+  // braço da frente por último (passa por cima da cabeça na recuperação)
+  const hand = drawArm(ctx, ph, SK.a);
+  ctx.restore();
+  // mundo: entrada da mão, pernada e bolhas de expiração
+  const wx = p => X + S.d * s * p[0], wy = p => Yw + 4 * s + s * p[1];
+  return { s, len, br, hand: [wx(hand), wy(hand)], foot: [wx(foot), wy(foot)], head: [X + S.d * s * (22 + 10), Yw + 9 * s] };
+};
+const rope = (ctx, yOff) => {
+  for (let x = -10, i = 0; x < W + 20; x += 18, i++) {
+    const y = level(x) + yOff;
+    ctx.fillStyle = i % 6 < 3 ? '#19d3e6' : (i % 6 === 3 ? '#f2f7f9' : '#0f5f86');
+    ctx.beginPath(); ctx.ellipse(x, y, 8, 5.5, 0, 0, 7); ctx.fill();
+  }
+};
+const fill = (ctx, c) => { ctx.beginPath(); ctx.moveTo(0, H); for (let x = 0; x <= W + SP; x += SP) ctx.lineTo(x, level(x)); ctx.lineTo(W, H); ctx.closePath(); ctx.fillStyle = c; ctx.fill(); };
+const prev = new WeakMap();
+const draw = dt => {
+  // física da superfície (mola estável + limite)
+  for (let i = 1; i < N - 1; i++) { v[i] += .2 * (h[i - 1] + h[i + 1] - 2 * h[i]) - .015 * h[i]; v[i] *= .975; }
+  for (let i = 0; i < N; i++) { h[i] = Math.max(-40, Math.min(40, h[i] + v[i])); }
+  bx.clearRect(0, 0, W, H); fx.clearRect(0, 0, W, H);
+  const g = bx.createLinearGradient(0, base - 20, 0, H);
+  g.addColorStop(0, '#22c4df'); g.addColorStop(.45, '#1774b8'); g.addColorStop(1, '#1a2366');
+  fill(bx, g);
+  bx.save(); bx.beginPath(); bx.moveTo(0, H); for (let x = 0; x <= W + SP; x += SP) bx.lineTo(x, level(x)); bx.lineTo(W, H); bx.closePath(); bx.clip();
+  bx.globalAlpha = .13; bx.strokeStyle = '#fff'; bx.lineWidth = 2;
+  for (let k = 0; k < 9; k++) { bx.beginPath(); const y0 = base + 40 + k * (H - base) / 8; for (let x = 0; x <= W; x += 16) bx.lineTo(x, y0 + Math.sin(x * .02 + clock * (1 + k * .13) + k) * 10 + Math.sin(x * .007 - clock * .7) * 14); bx.stroke(); }
+  bx.globalAlpha = .45; bx.fillStyle = '#0b1f33'; bx.fillRect(0, base + (H - base) * .7, W, 10);
+  bx.restore();
+  // raia de trás: nadador indo para a esquerda
+  for (const S of swimmers) {
+    const len = LEN * S.sc;
+    if (S.px == null) S.px = W * S.x;
+    S.px += S.d * len * .42 * dt;
+    if (S.d > 0 && S.px > W + len) S.px = -len * .4;
+    if (S.d < 0 && S.px < -len) S.px = W + len * .4;
+  }
+  const far = drawSwimmer(bx, swimmers[1], clock);
+  fill(bx, 'rgba(34,196,223,.38)');
+  rope(bx, -2);
+  const near = drawSwimmer(bx, swimmers[0], clock);
+  // água da frente: a parte submersa fica tingida, como no logo
+  fill(fx, 'rgba(34,196,223,.42)');
+  fx.beginPath(); for (let x = 0; x <= W + SP; x += SP) fx.lineTo(x, level(x)); fx.strokeStyle = 'rgba(255,255,255,.85)'; fx.lineWidth = 3; fx.stroke();
+  if (dt > 0) for (const [S, P] of [[swimmers[0], near], [swimmers[1], far]]) {
+    const was = prev.get(S) || P;
+    // mão entrando na água: pequeno respingo
+    if (was.hand[1] < level(was.hand[0]) && P.hand[1] >= level(P.hand[0])) { poke(P.hand[0], 3 * S.sc); for (let i = 0; i < 4; i++) drops.push({ x: P.hand[0], y: level(P.hand[0]), vx: (Math.random() - .5) * 2.5, vy: -1.5 - Math.random() * 2.5, r: (1 + Math.random() * 2) * S.sc }); }
+    if (Math.random() < .5) poke(P.foot[0], (Math.random() - .5) * 2.4 * S.sc);
+    if (Math.random() < .25) drops.push({ x: P.foot[0], y: level(P.foot[0]), vx: -S.d * Math.random() * 1.5, vy: -1 - Math.random() * 2, r: (1 + Math.random() * 1.6) * S.sc });
+    if (P.br < .05 && Math.random() < .35) bubbles.push({ x: P.head[0], y: P.head[1], r: (1.5 + Math.random() * 2.5) * S.sc, vy: .5 + Math.random() * .8, w: Math.random() * 6 });
+    prev.set(S, P);
+  }
+  fx.strokeStyle = 'rgba(255,255,255,.7)'; fx.lineWidth = 1.4;
+  bubbles = bubbles.filter(b => { b.y -= b.vy; b.x += Math.sin(b.y * .05 + b.w) * .4; fx.beginPath(); fx.arc(b.x, b.y, b.r, 0, 6.3); fx.stroke(); return b.y > surf(b.x) + 4; }).slice(-140);
+  fx.fillStyle = '#c9f4f7';
+  drops = drops.filter(d => { d.vy += .3; d.x += d.vx; d.y += d.vy; fx.beginPath(); fx.arc(d.x, d.y, d.r, 0, 6.3); fx.fill(); return d.y < surf(d.x) + 2; }).slice(-200);
+};
+// só anima enquanto o topo está na tela; ao voltar, retoma do mesmo ponto
+let running = false, heroVis = true, last = 0;
+const loop = now => {
+  if (!heroVis || RM) { running = false; return; }
+  const dt = Math.min(.05, (now - last) / 1000 || 0); last = now; clock += dt;
+  draw(dt); requestAnimationFrame(loop);
+};
+const start = () => { if (running || RM) return; running = true; last = performance.now(); requestAnimationFrame(loop); };
+new IntersectionObserver(es => { heroVis = es[0].isIntersecting; if (heroVis) start(); else dry(); }).observe(hero);
+addEventListener('scroll', () => { if (scrollY > 40 && hx >= 0) dry(); }, { passive: true });
+new ResizeObserver(resize).observe(hero);
+if (RM) { resize(); draw(0); }
+
+/* ---------- faixa de termos: acelera com o scroll ---------- */
+const terms = ['Flutuação', 'Propulsão', 'Respiração', 'Salto da borda', 'Deslize', 'Mergulho', 'Life skills'];
+const marq = $('#marq');
+marq.innerHTML = [...terms, ...terms, ...terms].map((w, i) => `<span>${w}</span><b>${i % 2 ? '·' : '✓'}</b>`).join('');
+let mpos = 0, lastY = scrollY, vel = 0;
+
+/* ---------- reveal ---------- */
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .15 });
+document.querySelectorAll('.reveal').forEach((el, i) => { el.style.transitionDelay = (i % 3) * 90 + 'ms'; io.observe(el); });
+
+/* ---------- trilha presa no scroll ---------- */
+const LV = [
+  { n: 'Natação Bebê', c: '#7fe4ee', s: ['Reflexos aquáticos', 'Flutuação assistida', 'Vínculo com o responsável'] },
+  { n: 'Descobridores', c: '#22c4df', s: ['Bolhas na água', 'Flutuação com apoio', 'Salto da borda com ajuda'] },
+  { n: 'Exploradores', c: '#007a8c', s: ['Flutuação ventral', 'Flutuação dorsal', 'Propulsão de pernas'] },
+  { n: 'Aventureiros', c: '#1774b8', s: ['Respiração lateral', 'Crawl com prancha', 'Mergulho em busca'] },
+  { n: 'Conquistadores', c: '#2350ae', s: ['Crawl completo', 'Costas', 'Saída do bloco'] },
+  { n: 'Navegadores', c: '#1a2366', s: ['Peito', 'Virada simples', '25 m sem parar'] }
+];
+const trail = $('#trilha'), lane = $('#lane'), lvlName = $('#lvlName'), lvlSkills = $('#lvlSkills');
+let curLv = -1;
+const setLv = i => { if (i === curLv) return; curLv = i; lvlName.textContent = LV[i].n; lvlName.style.color = getComputedStyle(document.documentElement).colorScheme === 'dark' && i > 3 ? '#7fe4ee' : LV[i].c; lvlSkills.innerHTML = LV[i].s.map(s => `<span>${s}</span>`).join(''); };
+setLv(0);
+
+const painWater = $('#painWater'), pain = $('#dores');
+const onScroll = () => {
+  const y = scrollY;
+  nav.classList.toggle('solid', y > hero.clientHeight * .6);
+  vel += (y - lastY) * .15; lastY = y;
+  // nível da água sobe na seção das dores
+  const pr = pain.getBoundingClientRect();
+  const pp = Math.max(0, Math.min(1, (innerHeight - pr.top) / (pr.height + innerHeight)));
+  painWater.style.setProperty('--lvl', 0); painWater.style.height = (pp * 55) + '%';
+  // trilha
+  const tr = trail.getBoundingClientRect();
+  const p = Math.max(0, Math.min(1, -tr.top / (tr.height - innerHeight)));
+  lane.style.setProperty('--p', p.toFixed(4));
+  setLv(Math.min(5, Math.floor(p * 6)));
+};
+addEventListener('scroll', onScroll, { passive: true }); onScroll();
+const loopM = () => { vel *= .92; mpos -= 1 + Math.abs(vel); const w = marq.scrollWidth / 3; if (-mpos > w) mpos += w; marq.style.transform = `translateX(${mpos}px) skewX(${Math.max(-12, Math.min(12, -vel * .4))}deg)`; requestAnimationFrame(loopM); };
+if (!RM) requestAnimationFrame(loopM);
+
+/* ---------- simulação do app (réplica do Painel Gerencial do nado) ---------- */
+const LEVELS = {
+  bebe: { n: 'Natação Bebê', c: '#c9f4f7', fase: 'Fase Tartaruguinha', obj: 'Formar uma relação positiva com a água e estimular o desenvolvimento motor, afetivo, cognitivo e social.', sk: [
+    { n: 'Reflexos aquáticos', a: 'Cognitivo', d: ['Responde à palavra de comando para imersão', 'Fecha os olhos ou prende a respiração ao contato com a água', 'Reage com movimentos de braços e pernas ao estímulo aquático'] },
+    { n: 'Flutuação assistida', a: 'Motor', d: ['Permanece deitado com apoio dorsal', 'Flutua de bruços com apoio do responsável', 'Relaxa o corpo na flutuação com apoio leve'] },
+    { n: 'Familiarização com a água', a: 'Afetivo', d: ['Não chora ao entrar na piscina', 'Brinca com a água no rosto', 'Entra na piscina sorrindo'] },
+    { n: 'Vínculo com o responsável', a: 'Social', d: ['Permanece no colo com tranquilidade', 'Aceita o professor por perto', 'Interage com outros bebês na aula'] }
+  ] },
+  expl: { n: 'Exploradores', c: '#22c4df', fase: 'Fase Marinheiro', obj: 'Ganhar autonomia na água: flutuar, respirar e se deslocar com segurança, sem depender do apoio.', sk: [
+    { n: 'Acolhimento e ambientação', a: 'Afetivo', d: ['Mantém o rosto submerso sem desconforto', 'Controla a respiração em diferentes situações', 'Entra na água sozinho com confiança'] },
+    { n: 'Flutuação e sustentação', a: 'Motor', d: ['Flutua com apoio do espaguete', 'Controla entrada e saída da flutuação', 'Flutua sozinho por 5 segundos'] },
+    { n: 'Propulsão inicial', a: 'Motor', d: ['Bate pernas segurando na borda', 'Coordena movimentos e respiração básica', 'Se desloca 5 metros sem apoio'] },
+    { n: 'Mergulho elementar', a: 'Cognitivo', d: ['Realiza mergulho elementar com segurança', 'Busca objeto no fundo raso', 'Mergulha e volta à superfície sozinho'] },
+    { n: 'Convivência na turma', a: 'Social', d: ['Espera a vez na borda', 'Ajuda o colega com o material', 'Segue a regra combinada da aula'] }
+  ] }
+};
+const AREAS = ['Cognitivo', 'Motor', 'Afetivo', 'Social'];
+const KIDS0 = [
+  { n: 'Helena', s: 'Duarte', l: 'expl', p: [2, 1, 1, 0, 2] },
+  { n: 'Theo', s: 'Martins', l: 'bebe', p: [1, 0, 2, 1] },
+  { n: 'Maria Clara', s: 'Souza', l: 'expl', p: [3, 2, 2, 1, 3] },
+  { n: 'Davi', s: 'Lima', l: 'expl', p: [1, 0, 0, 0, 1] }
+];
+let kids, sel, lastWin, openK = -1, openSet = new Set();
+const roman = ['I', 'II', 'III'];
+const lv = k => LEVELS[k.l];
+const pct = k => Math.round(k.p.reduce((a, b) => a + b, 0) / (k.p.length * 3) * 100);
+const won = k => k.p.filter(x => x >= 3).length;
+const nextOf = k => { const i = k.p.findIndex(x => x < 3); return i; };
+const bar = d => [0, 1, 2].map(x => `<i class="${x < d ? 'd' : x === d ? 'c' : ''}"></i>`).join('');
+const init = () => { kids = KIDS0.map(k => ({ ...k, p: [...k.p], won: [] })); sel = 0; lastWin = null; openSet.clear(); closeDrawer(); render(); };
+const card = (k, i) => {
+  const L = lv(k), j = nextOf(k), s = L.sk[j];
+  const nx = j < 0 ? `<div class="nx"><small>NÍVEL CONCLUÍDO</small><h5>Pronta para o próximo nível</h5></div>` :
+    `<div class="nx"><small>PRÓXIMA · ETAPA ${roman[k.p[j]]} DE III</small><h5>${s.n}</h5><div class="bar">${bar(k.p[j])}</div><div class="ln"><p>${s.d[k.p[j]]}</p><button class="go" type="button" data-k="${i}" data-j="${j}">✓ Concluir etapa ${roman[k.p[j]]}</button></div></div>`;
+  const list = L.sk.map((s, x) => `<div class="skr"><span>${s.n}<small>${k.p[x] >= 3 ? 'Conquistada' : 'Etapa ' + roman[k.p[x]] + ' · ' + s.d[k.p[x]]}</small></span><div class="bar">${bar(k.p[x])}</div></div>`).join('');
+  return `<article class="st${openSet.has(i) ? ' open' : ''}"><div class="top"><div class="av">${k.n[0]}${k.s[0]}</div><div class="who"><button class="nm" type="button" data-open="${i}">${k.n} ${k.s}</button><div class="pills"><span class="pill k">INFANTIL</span><span class="pill" style="background:${L.c};color:#06121c">${L.n.toUpperCase()}</span></div></div><div class="ring" style="--v:${pct(k)}"><span>${pct(k)}%</span></div></div>${nx}<div class="ft"><button class="vh" type="button" data-vh="${i}">Ver habilidades ${openSet.has(i) ? '▴' : '▾'}</button><span><b>${won(k)} de ${L.sk.length}</b> conquistadas</span></div><div class="sks">${list}</div></article>`;
+};
+const drawerHTML = k => {
+  const L = lv(k), tot = k.p.length * 3, done = k.p.reduce((a, b) => a + b, 0);
+  const dev = L.sk.map((s, x) => ({ s, x })).filter(o => k.p[o.x] < 3);
+  const areas = AREAS.map(a => { const ix = L.sk.map((s, x) => s.a === a ? x : -1).filter(x => x >= 0); const t = ix.length * 3, d = ix.reduce((m, x) => m + k.p[x], 0); return t ? `<div class="area"><span>${a}</span><div class="m"><i style="width:${Math.round(d / t * 100)}%"></i></div><b>${Math.round(d / t * 100)}%</b><span>${d} de ${t}</span></div>` : ''; }).join('');
+  return `<div style="display:flex;align-items:center;gap:12px"><div class="av" style="width:52px;height:52px;background:#c9f4f7;color:#06121c">${k.n[0]}${k.s[0]}</div><div style="flex:1"><b style="font-size:17px">${k.n} ${k.s}</b><div style="color:#93aebf;font-size:13px"><b style="color:#fff">${won(k)}</b> de ${L.sk.length} habilidades conquistadas</div></div><div class="ring" style="--v:${pct(k)};background:conic-gradient(var(--cloro) calc(var(--v)*1%),#1f3a4f 0)"><span>${pct(k)}%</span></div></div>
+  <div class="box"><small>NÍVEL</small><div style="margin-top:6px;display:flex;flex-wrap:wrap;gap:8px;align-items:center"><span class="pill" style="background:${L.c};color:#06121c">${L.n.toUpperCase()}</span><span style="color:#b9cad6">${L.fase}</span></div><p>${L.obj}</p></div>
+  <div class="box"><small>EM DESENVOLVIMENTO · ${dev.length}</small>${dev.map(o => `<div class="skr"><span>${o.s.n}<small>Etapa ${roman[k.p[o.x]]} · ${o.s.d[k.p[o.x]]}</small></span><div class="bar">${bar(k.p[o.x])}</div></div>`).join('') || '<p>Todas as habilidades do nível conquistadas.</p>'}</div>
+  <div><div style="display:flex;justify-content:space-between;font-size:12px;color:#93aebf;font-weight:700;letter-spacing:.08em"><span>PROGRESSO POR ÁREA</span><span><b style="color:#fff">${done}</b> de ${tot} indicadores</span></div>${areas}</div>`;
+};
+const drawer = $('#drawer');
+const openDrawer = i => { openK = i; sel = i; drawer.classList.add('open'); drawer.setAttribute('aria-hidden', 'false'); render(); };
+function closeDrawer() { openK = -1; drawer.classList.remove('open'); drawer.setAttribute('aria-hidden', 'true'); }
+const render = () => {
+  $('#grid').innerHTML = kids.map(card).join('');
+  if (openK >= 0) $('#dbody').innerHTML = drawerHTML(kids[openK]);
+  renderPhone();
+};
+/* ---------- celular da família: perfil completo com rolagem só dentro do celular ---------- */
+const NOTES = [
+  'Helena já entra na água sozinha e está soltando o espaguete. Esta semana o foco foi o rosto na água por mais tempo.',
+  'Theo ficou tranquilo no colo da mãe a aula inteira e já reage ao comando de imersão. Ótima evolução!',
+  'Maria Clara está quase pronta para Aventureiros. Falta só ganhar confiança no mergulho para buscar objetos.',
+  'Davi chegou há pouco e já está se soltando. Vamos com calma no rosto na água, no tempo dele.'
+];
+const PREV = { expl: [['Natação Bebê', '#c9f4f7', 'concluído em mar/2025'], ['Descobridores', '#7fe4ee', 'concluído em ago/2026']], bebe: [] };
+const fmt = d => d.toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' });
+const history = (k, i) => {
+  const L = lv(k), out = [];
+  L.sk.forEach((s, x) => { for (let e = 0; e < Math.min(k.p[x], 3); e++) out.push({ e, x, t: s.d[e], s: s.n, w: e === 2 }); });
+  const today = new Date(2026, 11, 9), key = o => `${o.x}-${o.e}`;
+  const fresh = k.won.slice().reverse().map(w => out.find(o => key(o) === w)).filter(Boolean);
+  const old = out.filter(o => !k.won.includes(key(o))).sort((a, b) => b.e - a.e || b.x - a.x);
+  return [...fresh.map(o => ({ ...o, when: 'Hoje' })), ...old.map((o, n) => ({ ...o, when: fmt(new Date(today - (n * 6 + 2 + i) * 864e5)) }))];
+};
+const renderPhone = () => {
+  const k = kids[sel], L = lv(k), j = nextOf(k), done = k.p.reduce((a, b) => a + b, 0);
+  $('#kids').innerHTML = kids.map((c, i) => `<button type="button" role="tab" aria-selected="${i === sel}" data-kid="${i}"><i>${c.n[0]}${c.s[0]}</i>${c.n}</button>`).join('');
+  $('#bName').textContent = k.n;
+  $('#bLvl').textContent = `${L.n} · ${L.fase.toLowerCase()}`;
+  const hist = history(k, sel), prev = PREV[k.l];
+  $('#bolB').innerHTML =
+    (lastWin && lastWin.k === sel ? `<div class="new pop">Nova conquista: ${lastWin.t}</div>` : '') +
+    `<div><div class="lab">CONQUISTAS NESTE NÍVEL</div><div class="num">${done} <small>de ${k.p.length * 3} indicadores</small></div></div>` +
+    `<div><div class="lab">PRÓXIMO PASSO</div><div class="next">→ ${j < 0 ? 'Pronta para o próximo nível' : L.sk[j].d[k.p[j]]}</div></div>` +
+    `<div><div class="lab">HABILIDADES DO NÍVEL</div><div class="sk2">${L.sk.map((s, x) => `<div class="${k.p[x] >= 3 ? 'ok2' : ''}"><b>${s.n}</b><em>${k.p[x] >= 3 ? 'Conquistada' : 'Em desenvolvimento · etapa ' + roman[k.p[x]] + ' de III'}</em><span class="dots">${[0, 1, 2].map(e => `<i class="${e < k.p[x] ? 'd' : ''}"></i>`).join('')}</span></div>`).join('')}</div></div>` +
+    `<div><div class="lab">JÁ CONCLUÍDO</div>${hist.length ? `<ul class="tl">${hist.map(o => `<li class="${o.w ? 'w' : ''}"><small>${o.when} · ${o.s}${o.w ? ' · habilidade conquistada' : ''}</small>${o.t}</li>`).join('')}</ul>` : '<p class="next">As primeiras conquistas aparecem aqui.</p>'}</div>` +
+    `<div><div class="lab">NÍVEIS ANTERIORES</div><div class="lv">${prev.length ? prev.map(p => `<div style="background:${p[1]}">${p[0]}<small>${p[2]}</small></div>`).join('') : '<div style="background:#e1ecf1">Primeiro nível na escola<small>começou em out/2026</small></div>'}</div></div>` +
+    `<div><div class="lab">RECADO DO PROFESSOR</div><div class="note">${NOTES[KIDS0.findIndex(x => x.n === k.n)]}<small>Prof. Ana · turma das 17h</small></div></div>` +
+    `<div class="foot">avaliado com nado</div>`;
+  moreHint();
+};
+const bolEl = $('#bol'), moreEl = $('#more');
+const moreHint = () => moreEl.classList.toggle('off', bolEl.scrollTop > 40 || bolEl.scrollHeight <= bolEl.clientHeight + 10);
+bolEl.addEventListener('scroll', moreHint, { passive: true });
+const showKid = (i, top) => { const changed = i !== sel; sel = i; render(); if (changed || top) bolEl.scrollTo({ top: 0, behavior: 'smooth' }); };
+$('#kids').addEventListener('click', e => { const b = e.target.closest('[data-kid]'); if (b) showKid(+b.dataset.kid, true); });
+const toast = $('#toast'); let tt;
+const say = (m, info) => { toast.textContent = m; toast.classList.toggle('info', !!info); toast.classList.add('show'); clearTimeout(tt); tt = setTimeout(() => toast.classList.remove('show'), 2600); };
+$('#grid').addEventListener('click', e => {
+  const go = e.target.closest('.go'), nm = e.target.closest('[data-open]'), vh = e.target.closest('[data-vh]');
+  if (nm) { bolEl.scrollTo({ top: 0, behavior: 'smooth' }); return openDrawer(+nm.dataset.open); }
+  const av = e.target.closest('.st .av');
+  if (av) return showKid([...$('#grid').children].indexOf(av.closest('.st')));
+  if (vh) { const i = +vh.dataset.vh; openSet.has(i) ? openSet.delete(i) : openSet.add(i); return render(); }
+  if (!go || go.disabled) return;
+  const i = +go.dataset.k, j = +go.dataset.j, k = kids[i], s = lv(k).sk[j];
+  k.p[j] = Math.min(3, k.p[j] + 1); sel = i; k.won.push(`${j}-${k.p[j] - 1}`);
+  const t = k.p[j] >= 3 ? s.n.toLowerCase() : `${s.d[k.p[j] - 1].charAt(0).toLowerCase()}${s.d[k.p[j] - 1].slice(1)}`;
+  lastWin = { k: i, t };
+  const now = new Date(); $('#upd').textContent = `Atualizado às ${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+  render(); bolEl.scrollTo({ top: 0, behavior: 'smooth' }); say(`Enviado à família de ${k.n}: ${t}`);
+});
+$('.tools').addEventListener('click', e => { const b = e.target.closest('[data-fake]'); if (b) say(b.dataset.fake, true); });
+$('#dclose').addEventListener('click', closeDrawer);
+$('#reset').addEventListener('click', init);
+init();
+
+/* ---------- bolhas no CTA ---------- */
+const bc = $('#bub'), bctx = bc.getContext('2d'); let BW, BH, bb = [];
+const bsize = () => { BW = bc.clientWidth; BH = bc.clientHeight; bc.width = BW * DPR; bc.height = BH * DPR; bctx.setTransform(DPR, 0, 0, DPR, 0, 0); };
+const bro = new ResizeObserver(bsize); bro.observe(bc);
+const cta = $('#contato'); let cmx = -1, cmy = -1;
+cta.addEventListener('pointermove', e => { const r = cta.getBoundingClientRect(); cmx = e.clientX - r.left; cmy = e.clientY - r.top; cur.classList.add('wet'); });
+cta.addEventListener('pointerleave', () => { cmx = -1; cur.classList.remove('wet'); });
+const bloop = () => {
+  if (Math.random() < .25) bb.push({ x: Math.random() * BW, y: BH + 10, r: 2 + Math.random() * 7, vy: .4 + Math.random() * 1.2 });
+  bctx.clearRect(0, 0, BW, BH); bctx.strokeStyle = 'rgba(255,255,255,.35)'; bctx.lineWidth = 1.5;
+  bb = bb.filter(b => { if (cmx >= 0) { const dx = b.x - cmx, dy = b.y - cmy, d = Math.hypot(dx, dy); if (d < 120) { b.x += dx / d * 2; b.y += dy / d; } } b.y -= b.vy; bctx.beginPath(); bctx.arc(b.x, b.y, b.r, 0, 6.3); bctx.stroke(); return b.y > -10; }).slice(-200);
+  requestAnimationFrame(bloop);
+};
+if (!RM) requestAnimationFrame(bloop);
+
+$('#form').addEventListener('submit', e => { e.preventDefault(); $('#ok').style.display = 'block'; e.target.querySelector('button').textContent = 'Recebido ✓'; });
+}
+</script>
+</body>
+</html>
