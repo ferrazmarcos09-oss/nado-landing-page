@@ -143,6 +143,67 @@ button{font:inherit;color:inherit}
 .demo .sec-cta p{color:#b9cad6}
 @media (max-width:900px){.clist{grid-template-columns:1fr}}
 
+
+/* sem metodologia comprada */
+.free{background:var(--marinho);color:#fff;position:relative;overflow:hidden}
+.free .lead{color:#b9cad6}
+.free .top2{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:48px;align-items:end;margin-bottom:48px}
+.vs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
+.vs article{border-radius:20px;padding:28px}
+.vs .them{background:#10263a;border:1px solid #1f3a4f}
+.vs .us{background:var(--cloro);color:#06121c}
+.vs small{display:block;font-size:12px;font-weight:700;letter-spacing:.12em;margin-bottom:10px}
+.vs .them small{color:#93aebf}
+.vs h3{margin-bottom:16px}
+.vs ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.vs li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:10px;font-weight:500}
+.vs .them li{color:#c7d6e0}.vs .them li::before{content:"✕";color:#ff8a92;font-weight:700}
+.vs .us li::before{content:"✓";font-weight:800}
+.ways{margin-top:48px}
+.ways p{color:#b9cad6;margin-bottom:16px;font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chips span{padding:10px 16px;border-radius:999px;background:#10263a;border:1px solid #1f3a4f;font-weight:600;font-size:15px;transition:background .3s,color .3s,transform .3s}
+.chips span:hover{background:var(--cloro);color:#06121c;transform:translateY(-3px)}
+/* planos */
+.plans{background:var(--fundo)}
+.plans .head{text-align:center;max-width:760px;margin:0 auto 32px}
+.plans .head .lead{margin:16px auto 0}
+.pfil{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:0 auto 32px}
+.pfil button{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--linha);background:var(--sup);font-weight:700;font-size:15px;cursor:pointer;transition:background .25s,color .25s,border-color .25s}
+.pfil button[aria-selected=true]{background:var(--prim);color:var(--onprim);border-color:transparent}
+.car{position:relative;max-width:980px;margin:0 auto}
+.vp{overflow:hidden;border-radius:28px}
+.track{display:flex;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.slide{flex:0 0 100%;padding:4px}
+.plan{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:0;background:var(--sup);border-radius:24px;box-shadow:0 1px 0 var(--linha),0 30px 60px -36px rgba(11,31,51,.45);overflow:hidden}
+.plan .l{padding:36px;background:var(--marinho);color:#fff;display:flex;flex-direction:column;gap:14px}
+.plan .l .tagp{align-self:flex-start;padding:5px 12px;border-radius:999px;background:var(--cloro);color:#06121c;font-size:12px;font-weight:700;letter-spacing:.1em}
+.plan .l .tagp.hot{background:var(--boia);color:var(--onboia)}
+.plan .l h3{font-size:30px}
+.plan .l p{color:#b9cad6}
+.price{margin-top:auto}
+.price .v{font-family:var(--disp);font-style:italic;font-weight:800;font-stretch:112%;font-size:clamp(40px,5vw,60px);line-height:1;font-variant-numeric:tabular-nums}
+.price .v small{font-size:18px;font-family:var(--txt);font-style:normal;font-weight:600;color:#b9cad6}
+.price .s{color:#b9cad6;font-size:15px;margin-top:6px}
+.plan .r{padding:36px;display:flex;flex-direction:column;gap:18px}
+.plan .r ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.plan .r li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:10px}
+.plan .r li::before{content:"✓";color:var(--clorot);font-weight:800}
+.calc{background:var(--fundo);border-radius:14px;padding:14px 16px}
+.calc label{display:flex;justify-content:space-between;font-weight:700;font-size:14px;margin-bottom:8px}
+.calc input[type=range]{width:100%;accent-color:var(--cloro)}
+.calc .tiers{display:flex;flex-wrap:wrap;gap:6px}
+.calc .tiers button{min-height:38px;padding:0 12px;border-radius:999px;border:1px solid var(--linha);background:var(--sup);font-weight:600;font-size:14px;cursor:pointer}
+.calc .tiers button[aria-pressed=true]{background:var(--cloro);color:#06121c;border-color:transparent}
+.plan .r .btn{align-self:flex-start;margin-top:auto}
+.arr{position:absolute;top:50%;width:52px;height:52px;margin-top:-26px;border-radius:50%;border:0;background:var(--sup);box-shadow:0 10px 30px -12px rgba(11,31,51,.5);font-size:22px;cursor:pointer;z-index:2}
+.arr.prev{left:-26px}.arr.next{right:-26px}
+.dots{display:flex;justify-content:center;gap:8px;margin-top:22px}
+.dots button{width:10px;height:10px;border-radius:999px;border:0;background:var(--linha);cursor:pointer;transition:width .3s,background .3s;padding:0}
+.dots button[aria-current=true]{width:28px;background:var(--clorot)}
+.pnote{text-align:center;color:var(--suave);margin-top:18px;font-size:15px}
+@media (max-width:900px){.free .top2,.vs,.plan{grid-template-columns:1fr}.arr{display:none}.plan .l,.plan .r{padding:26px}}
+
 /* demo */
 .demo{background:var(--marinho);color:#fff}
 .demo .lead{color:#b9cad6}
@@ -382,6 +443,7 @@ footer .logo{font-size:40px}
     <li><a href="#demo">Testar o app</a></li>
     <li><a href="#casos">Quem usa</a></li>
     <li><a href="#trilha">Níveis</a></li>
+    <li><a href="#planos">Planos</a></li>
     <li><a href="#faq">Perguntas</a></li>
   </ul>
   <a class="btn p mag" href="#contato">Ver demonstração</a>
@@ -520,6 +582,45 @@ footer .logo{font-size:40px}
   </div>
 </section>
 
+<section class="band free" id="metodo">
+  <div class="wrap">
+    <div class="top2">
+      <div><span class="tag" style="margin:0 0 10px;color:var(--cloro);font-weight:700;letter-spacing:.1em">SEM AMARRAS</span><h2>Você não precisa comprar uma metodologia para ter um sistema.</h2></div>
+      <p class="lead">Os sistemas de avaliação mais conhecidos só funcionam para quem compra a metodologia junto. Quem tem o próprio método, ou ainda não tem nenhum pronto, fica na planilha. O nado foi feito para a sua escola, do jeito que ela ensina hoje.</p>
+    </div>
+    <div class="vs">
+      <article class="them reveal">
+        <small>SISTEMA DE METODOLOGIA PRONTA</small>
+        <h3>O sistema vem preso ao método de outra marca</h3>
+        <ul>
+          <li><span>Só usa quem compra a metodologia e paga a licença</span></li>
+          <li><span>Sua escola troca o próprio jeito de ensinar pelo deles</span></li>
+          <li><span>Níveis, nomes e critérios já vêm definidos</span></li>
+          <li><span>O pai vê a marca da metodologia, não a sua</span></li>
+        </ul>
+      </article>
+      <article class="us reveal">
+        <small>NADO</small>
+        <h3>O sistema se adapta ao método da sua escola</h3>
+        <ul>
+          <li><span>Funciona com o método que você já usa, sem licença de metodologia</span></li>
+          <li><span>Ainda não tem um método organizado? A gente monta com você a partir de um modelo pronto</span></li>
+          <li><span>Seus níveis, seus nomes, suas cores e quem decide a subida</span></li>
+          <li><span>O app da família sai com o logo e a cor da sua escola</span></li>
+        </ul>
+      </article>
+    </div>
+    <div class="ways">
+      <p>Não importa como você acompanha a evolução dos alunos hoje. O nado já trabalha com:</p>
+      <div class="chips"><span>Etapas I, II e III</span><span>Conquistado / Em desenvolvimento</span><span>Conceitos A a D</span><span>Toucas coloridas</span><span>Missões com medalha</span><span>Bebês sem nota</span><span>Segurança aquática com certificado</span><span>Rubrica de 1 a 4</span><span>Metas de tempo e distância</span><span>Avaliação bimestral, trimestral ou semestral</span><span>Plano individual por aluno</span></div>
+    </div>
+    <div class="sec-cta">
+      <a class="btn c mag" href="#planos">Ver os planos</a>
+      <p style="color:#b9cad6">Seja qual for o seu jeito de avaliar, a gente configura com você e acompanha a equipe até o primeiro boletim.</p>
+    </div>
+  </div>
+</section>
+
 <section class="band cases" id="casos">
   <div class="wrap">
     <div class="head">
@@ -581,8 +682,11 @@ footer .logo{font-size:40px}
         <li><span><b>Habilidade por habilidade, em três etapas.</b> Cada nível tem fases, habilidades e indicadores I, II e III, do jeito que a sua escola ensina.</span></li>
         <li><span><b>A criança inteira, não só a técnica.</b> O progresso aparece por área: motor, cognitivo, afetivo e social.</span></li>
         <li><span><b>Integrado ao EVO.</b> Alunos e turmas sincronizados com o sistema da academia, sem cadastro duplo.</span></li>
+        <li><span><b>Funciona sem sinal na borda.</b> A aula fica salva no celular do professor e sobe sozinha quando a internet volta.</span></li>
+        <li><span><b>Boletim por ciclo.</b> Abra, encerre e publique avaliações bimestrais, trimestrais ou semestrais, com parecer do professor.</span></li>
+        <li><span><b>A família entra por link.</b> Sem senha e sem baixar nada: cada responsável vê só o próprio filho, com a marca da escola.</span></li>
         <li><span><b>Do bebê ao atleta.</b> Trilha infantil por níveis e, para adultos e equipe, avaliação de tempos e média, metragens, cargas e ciclos de treino.</span></li>
-        <li><span><b>Histórico que fica.</b> Trocou o professor, a evolução da criança continua lá. Com anotações por aluno e várias unidades no mesmo painel.</span></li>
+        <li><span><b>Nada se perde.</b> Cada registro guarda quem fez e quando. Corrigir depois exige motivo, e trocar de professor, turma ou unidade não apaga a história da criança.</span></li>
       </ul>
       <div class="sec-cta" style="margin-top:28px"><a class="btn p mag" href="#contato">Agendar uma demonstração</a></div>
     </div>
@@ -611,6 +715,74 @@ footer .logo{font-size:40px}
   </div>
 </section>
 
+<section class="band plans" id="planos">
+  <div class="wrap">
+    <div class="head">
+      <span class="tag" style="margin:0 0 10px;color:var(--clorot);font-weight:700;letter-spacing:.1em">PLANOS</span>
+      <h2>Escolha como prefere pagar.</h2>
+      <p class="lead">O nado é o mesmo em todos os planos: app do professor, painel da coordenação, app da família e implantação com a nossa equipe. Muda só a forma de cobrança.</p>
+    </div>
+    <div class="pfil" role="tablist" aria-label="Forma de cobrança" id="pfil">
+      <button type="button" role="tab" aria-selected="true" data-go="0">Por aluno</button>
+      <button type="button" role="tab" aria-selected="false" data-go="1">Mensalidade fixa</button>
+      <button type="button" role="tab" aria-selected="false" data-go="2">Implantação + ajustes</button>
+      <button type="button" role="tab" aria-selected="false" data-go="3">Só mensalidade</button>
+    </div>
+    <div class="car">
+      <button class="arr prev" type="button" aria-label="Plano anterior" id="pPrev">←</button>
+      <div class="vp" id="pvp">
+        <div class="track" id="ptrack">
+          <div class="slide" role="tabpanel" aria-label="Por aluno">
+            <article class="plan">
+              <div class="l"><span class="tagp hot">MAIS ESCOLHIDO</span><h3>Por aluno</h3><p>Você paga pelo tamanho real da escola. Entrou aluno, o valor acompanha. Saiu, o valor cai junto.</p>
+                <div class="price"><div class="v" id="pA">R$ 585 <small>/mês</small></div><div class="s">R$ 3,90 por aluno ativo · mínimo R$ 197 · implantação R$ 1.500</div></div></div>
+              <div class="r">
+                <div class="calc"><label for="pRange"><span>Alunos na natação</span><span id="pN">150</span></label><input type="range" id="pRange" min="30" max="800" step="10" value="150"></div>
+                <ul><li><span>App do professor, coordenação e família</span></li><li><span>Seu método configurado, do jeito que você ensina</span></li><li><span>Treinamento da equipe e kit de comunicação para os pais</span></li><li><span>Suporte pelo WhatsApp</span></li></ul>
+                <a class="btn p mag" href="#contato">Quero o plano por aluno</a>
+              </div>
+            </article>
+          </div>
+          <div class="slide" role="tabpanel" aria-label="Mensalidade fixa">
+            <article class="plan">
+              <div class="l"><span class="tagp">PREVISÍVEL</span><h3>Mensalidade fixa</h3><p>Um valor fechado por faixa de alunos. Sabe exatamente quanto paga todo mês, mesmo com a escola cheia.</p>
+                <div class="price"><div class="v" id="pB">R$ 997 <small>/mês</small></div><div class="s" id="pBs">de 101 a 300 alunos · implantação R$ 1.500</div></div></div>
+              <div class="r">
+                <div class="calc"><label><span>Tamanho da escola</span></label><div class="tiers" id="pTiers"><button type="button" data-t="0" aria-pressed="false">Até 100</button><button type="button" data-t="1" aria-pressed="true">101 a 300</button><button type="button" data-t="2" aria-pressed="false">301 a 600</button><button type="button" data-t="3" aria-pressed="false">Mais de 600</button></div></div>
+                <ul><li><span>Tudo do plano por aluno</span></li><li><span>Valor travado por 12 meses</span></li><li><span>Unidades e turmas sem limite dentro da faixa</span></li><li><span>Boletins por ciclo e certificados</span></li></ul>
+                <a class="btn p mag" href="#contato">Quero a mensalidade fixa</a>
+              </div>
+            </article>
+          </div>
+          <div class="slide" role="tabpanel" aria-label="Implantação + ajustes">
+            <article class="plan">
+              <div class="l"><span class="tagp">FEITO COM VOCÊ</span><h3>Implantação + ajustes</h3><p>Para a escola que quer o método redesenhado com a nossa equipe e todos os ajustes dos primeiros meses incluídos.</p>
+                <div class="price"><div class="v">R$ 2.900 <small>uma vez</small></div><div class="s">+ R$ 297/mês até 150 alunos · R$ 2,50 por aluno acima disso</div></div></div>
+              <div class="r">
+                <ul><li><span>Diagnóstico e desenho do método com a coordenação</span></li><li><span>90 dias de ajustes ilimitados em níveis, habilidades e regras</span></li><li><span>Treinamento presencial ou online da equipe</span></li><li><span>Comunicado, cartaz com QR e primeiro boletim prontos para os pais</span></li><li><span>Depois dos 90 dias, ajustes avulsos por R$ 190</span></li></ul>
+                <a class="btn p mag" href="#contato">Quero implantação + ajustes</a>
+              </div>
+            </article>
+          </div>
+          <div class="slide" role="tabpanel" aria-label="Só mensalidade">
+            <article class="plan">
+              <div class="l"><span class="tagp">SEM ENTRADA</span><h3>Só mensalidade</h3><p>Nada para pagar na entrada. A implantação já vem dentro da mensalidade.</p>
+                <div class="price"><div class="v">R$ 597 <small>/mês</small></div><div class="s">até 200 alunos · R$ 2,90 por aluno acima disso · contrato de 12 meses</div></div></div>
+              <div class="r">
+                <ul><li><span>Implantação completa sem custo de entrada</span></li><li><span>App do professor, coordenação e família</span></li><li><span>Treinamento da equipe e kit para os pais</span></li><li><span>Suporte pelo WhatsApp</span></li></ul>
+                <a class="btn p mag" href="#contato">Quero só a mensalidade</a>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+      <button class="arr next" type="button" aria-label="Próximo plano" id="pNext">→</button>
+    </div>
+    <div class="dots" id="pdots"></div>
+    <p class="pnote">Em todos os planos: sem licença de metodologia, sem fidelidade de método e com o seu logo no app da família.</p>
+  </div>
+</section>
+
 <section class="band" id="faq" style="padding-top:0">
   <div class="wrap faq">
     <div>
@@ -618,9 +790,11 @@ footer .logo{font-size:40px}
       <div class="sec-cta" style="margin-top:28px"><a class="btn g mag" href="#contato">Tirar minha dúvida com a gente</a></div>
     </div>
     <div>
-      <details open><summary>Funciona com o método que eu já uso?</summary><p>Sim. O nado não impõe método: você cadastra seus níveis, fases e habilidades, e liga cada nível a uma cor da trilha.</p></details>
+      <details open><summary>Funciona com o método que eu já uso?</summary><p>Sim. Etapas, conceitos A a D, toucas, missões, rubricas, metas de tempo, bebês sem nota ou plano individual: você monta seus níveis, habilidades e a regra de subida, e o nado segue o seu jeito.</p></details>
+      <details><summary>Preciso comprar uma metodologia para usar?</summary><p>Não. O nado não vende metodologia junto. Se a sua escola ainda não tem um método organizado, a gente monta com você a partir de um modelo pronto, e ele continua sendo seu.</p></details>
+      <details><summary>E se a internet da piscina cair?</summary><p>O professor continua registrando. Tudo fica salvo no celular e sobe sozinho quando o sinal volta, sem perder nenhuma avaliação.</p></details>
       <details><summary>O professor vai perder tempo de aula?</summary><p>Não. A avaliação é tocar na habilidade e concluir a etapa. O professor vê só o que importa para ele: percentuais e pendências.</p></details>
-      <details><summary>O que os pais recebem?</summary><p>Um boletim com as conquistas da criança no nível, os próximos passos e a marca da sua escola. Sem comparação com outras crianças.</p></details>
+      <details><summary>O que os pais recebem?</summary><p>Um link só deles, sem senha, com a marca da sua escola: o que a criança já conquistou, o que vem depois, a linha do tempo, os boletins de cada ciclo e os certificados. Sem porcentagem e sem comparação com outras crianças.</p></details>
       <details><summary>Conversa com o sistema da minha academia?</summary><p>Com o EVO, sim: um botão sincroniza alunos e turmas. Para outros sistemas, a gente avalia na demonstração.</p></details>
       <details><summary>E as turmas de adulto e a equipe de natação?</summary><p>Também entram. Adultos seguem níveis como Iniciação, Aperfeiçoamento e Condicionamento, e atletas têm avaliação de tempos e histórico de treinos.</p></details>
       <details><summary>Serve para escola pequena?</summary><p>Serve. Se você tem uma turma ou cinquenta, o ganho é o mesmo: o pai enxerga a evolução e a escola deixa de depender da memória do professor.</p></details>
@@ -1080,6 +1254,36 @@ const bloop = () => {
   requestAnimationFrame(bloop);
 };
 if (!RM) requestAnimationFrame(bloop);
+
+/* ---------- planos: filtro + carrossel ---------- */
+{
+  const track = $('#ptrack'), tabs = [...document.querySelectorAll('#pfil button')], dots = $('#pdots'), N2 = tabs.length;
+  let cur2 = 0;
+  dots.innerHTML = tabs.map((t, i) => `<button type="button" aria-label="${t.textContent}"></button>`).join('');
+  const go = i => {
+    cur2 = (i + N2) % N2;
+    track.style.transform = `translateX(${-cur2 * 100}%)`;
+    tabs.forEach((t, j) => t.setAttribute('aria-selected', j === cur2));
+    [...dots.children].forEach((d, j) => d.setAttribute('aria-current', j === cur2));
+    [...track.children].forEach((sl, j) => { sl.inert = j !== cur2; });
+  };
+  tabs.forEach((t, i) => t.addEventListener('click', () => go(i)));
+  [...dots.children].forEach((d, i) => d.addEventListener('click', () => go(i)));
+  $('#pPrev').addEventListener('click', () => go(cur2 - 1));
+  $('#pNext').addEventListener('click', () => go(cur2 + 1));
+  let sx2 = null;
+  $('#pvp').addEventListener('pointerdown', e => { if (!e.target.closest('input,button,a')) sx2 = e.clientX; });
+  addEventListener('pointerup', e => { if (sx2 == null) return; const d = e.clientX - sx2; sx2 = null; if (Math.abs(d) > 50) go(cur2 + (d < 0 ? 1 : -1)); });
+  const brl = v => v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL', maximumFractionDigits: 0 });
+  const r = $('#pRange');
+  const upA = () => { const n = +r.value; $('#pN').textContent = n; $('#pA').innerHTML = `${brl(Math.max(197, Math.round(n * 3.9)))} <small>/mês</small>`; };
+  r.addEventListener('input', upA); upA();
+  const TI = [[397, 'até 100 alunos'], [997, 'de 101 a 300 alunos'], [1797, 'de 301 a 600 alunos'], [2497, 'mais de 600 alunos']];
+  $('#pTiers').addEventListener('click', e => { const b = e.target.closest('[data-t]'); if (!b) return; const t = TI[+b.dataset.t];
+    [...b.parentNode.children].forEach(x => x.setAttribute('aria-pressed', x === b));
+    $('#pB').innerHTML = `${brl(t[0])} <small>/mês</small>`; $('#pBs').textContent = `${t[1]} · implantação R$ 1.500`; });
+  go(0);
+}
 
 $('#form').addEventListener('submit', e => { e.preventDefault(); $('#ok').style.display = 'block'; e.target.querySelector('button').textContent = 'Recebido ✓'; });
 }
